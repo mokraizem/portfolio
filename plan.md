@@ -74,7 +74,72 @@ Problem, your role, what you built, the hardest decision, the result, then links
 
 ### Design direction
 
-Waiting on questions 1 and 4. To be decided here: colours, typefaces, spacing scale, light and dark mode, and one memorable visual idea.
+Cards, spacing and borders are settled in the design rules below. Waiting on questions 1 and 4 for the rest: accent colour, typefaces, light and dark mode, and one memorable visual idea.
+
+### Design rules: cards, spacing and borders
+
+**Project rule (Mohammed, 2026-12-22): cards, spacing and borders follow Apple's latest design system.** That is the Liquid Glass design language in the Human Interface Guidelines (HIG), whose Layout page was last updated on 2026-09-09.
+
+Apple publishes principles for these but few exact numbers, and its numbers are for apps, not websites. Each rule therefore says where it comes from:
+
+- **HIG**: written in Apple's guidelines. 1 pt is treated as 1 px.
+- **apple.com**: measured on Apple's iPhone page on 2026-12-22 at 375, 1024 and 1440 px wide. It shows what Apple does, not a published rule.
+- **Ours**: our choice, because Apple gives no value.
+
+#### Cards
+
+| Rule | Value | Source |
+|------|-------|--------|
+| Corner radius | 28 px at every screen size | apple.com |
+| Padding, normal card | 24 px phone, 28 px tablet, 32 px desktop | apple.com |
+| Padding, large feature card | 32 px phone, 44 px tablet, 48 px desktop | apple.com |
+| Gap between cards | 20 px at every screen size | apple.com |
+| Shadow | None | apple.com |
+| Separation from the page | Background colour: `#F5F5F7` card on a white page, or white card on a `#F5F5F7` section | apple.com |
+| Dark mode | `#1C1C1E` card on a black page | Card: HIG grey 6. Page: ours |
+| Shape inside a card, such as an image | Inner radius = card radius minus the inset. An 8 px inset gives 20 px. | HIG principle, our inset |
+| Inner shape inset 28 px or more | 12 px radius, since the formula reaches zero | Ours |
+| Cards inside cards | Avoid. Group with padding and alignment. | HIG |
+| Glass effect on cards | Never. Glass is only for controls and navigation. | HIG |
+
+#### Spacing
+
+| Rule | Value | Source |
+|------|-------|--------|
+| Space above and below a section | 112 px phone, 120 px tablet, 144 px desktop | apple.com |
+| Section heading to its content | 32 px phone, 40 px tablet, 48 px desktop | apple.com |
+| Page side margin | 24 px phone, 64 px tablet, 88 px desktop | apple.com, rounded by 1 px |
+| Widest content | 1248 px | apple.com, rounded by 1 px |
+| Clickable area | At least 44 x 44 px | HIG |
+| Around a control with a visible shape | About 12 px | HIG |
+| Around a control without one, such as a text link | About 24 px | HIG |
+| Inside a card, between text and elements | Steps of 4 px: 4, 8, 12, 16, 24 | Ours |
+| Related items | Closer to each other than to anything else | HIG |
+
+"Tablet" starts at 768 px and "desktop" at 1280 px (ours, matching Tailwind's `md` and `xl`).
+
+#### Borders and dividers
+
+| Rule | Value | Source |
+|------|-------|--------|
+| Card border | None | apple.com |
+| Showing importance | Use layout and grouping, not added borders or backgrounds | HIG |
+| Divider between rows in a list | 1 px, `#D1D1D6` light, `#3A3A3C` dark | HIG grey 4, our use of it |
+| Header over scrolling content | Soft blur, no hard line | HIG |
+| Visitor asks for more contrast | Add a 1 px card border: `#6C6C70` light, `#AEAEB2` dark | HIG increased-contrast grey, our use of it |
+| Keyboard focus | 2 px outline, 2 px away from the element | Ours |
+
+#### Buttons and header
+
+| Rule | Value | Source |
+|------|-------|--------|
+| Button shape | Capsule: radius is half the height | HIG |
+| Main button | 44 px high, 11 px by 21 px padding | apple.com |
+| Prominent buttons | One or two per view | HIG |
+| Header | The one place that uses the glass look: translucent background with blur | HIG principle |
+| Visitor asks for less transparency | Header turns solid | HIG principle |
+
+Sources: [Layout](https://developer.apple.com/design/human-interface-guidelines/layout), [Materials](https://developer.apple.com/design/human-interface-guidelines/materials), [Boxes](https://developer.apple.com/design/human-interface-guidelines/boxes), [Buttons](https://developer.apple.com/design/human-interface-guidelines/buttons), [Color](https://developer.apple.com/design/human-interface-guidelines/color), [Accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility), [Get to know the new design system](https://developer.apple.com/videos/play/wwdc2025/356/), [apple.com/iphone](https://www.apple.com/iphone/).
 
 ### Quality targets
 
@@ -89,6 +154,7 @@ Waiting on questions 1 and 4. To be decided here: colours, typefaces, spacing sc
 - [x] 0. Create `plan.md`
 - [x] 1a. Choose the stack
 - [ ] 1b. Answer the open questions
+- [x] 1c. Set the card, spacing and border rules from Apple's design system
 - [ ] 2. Agree the design direction and page layout
 - [ ] 3. Set up the project, with a `.gitignore` and README
 - [ ] 4. Design tokens, base layout, header and footer
@@ -106,3 +172,4 @@ Waiting on questions 1 and 4. To be decided here: colours, typefaces, spacing sc
 | 2026-12-22 | Claude runs no git commands; Mohammed commits and pushes. |
 | 2026-12-22 | Plan and stack come before any building; `plan.md` tracks everything. |
 | 2026-12-22 | Stack: Astro + Tailwind CSS + TypeScript. |
+| 2026-12-22 | Cards, spacing and borders follow Apple's latest design system. Values are in section 4. |
