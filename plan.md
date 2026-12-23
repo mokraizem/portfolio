@@ -20,7 +20,7 @@ Status: **planning**. The stack is chosen and the page layout is waiting for Moh
 |---|----------|--------|
 | 1 | What do you do, and what role or work should the site win you? | Web developer, backend first (CV). **Assumption:** a junior backend or full-stack role. |
 | 2 | Who is it mainly for: employers, freelance clients, or both? | **Assumption:** employers. The CV is written for a job. |
-| 3 | Which 3 to 5 projects should it show? (name, link, one line each) | **Suggested:** EduSphere, Stallway, HealthCareApp, Taybat. See "Projects" in section 4. |
+| 3 | Which 3 to 5 projects should it show? (name, link, one line each) | EduSphere, Stallway, HealthCareApp, Taybat (approved 2026-12-23). |
 | 4 | Which sites do you like the look of? (1 to 3 links) | |
 | 5 | Which languages: English only, or a second one? Is any of them right-to-left? | **Assumption:** English first. Arabic (right-to-left) can follow, so the typeface already has a matching Arabic version. |
 | 6 | Do you have a domain, a CV file and a photo you want used? | CV received; the improved version goes on the site. Domain, photo and LinkedIn still open. |
@@ -67,7 +67,8 @@ Vercel's free Hobby plan is for [personal or non-commercial use](https://vercel.
 - Files are copied into the container by [Compose Watch](https://docs.docker.com/compose/how-tos/file-watch/), not shared directly. The project sits on the Windows desktop, and Docker says Linux containers [do not receive file change events](https://docs.docker.com/desktop/features/wsl/best-practices/) from Windows folders, so live reload would miss edits.
 - `node_modules` stays inside the container. This is faster, and Windows and Linux versions of a package never get mixed.
 - Because of that, a code editor on Windows may mark imports as missing. Opening the project in the container from the editor fixes it.
-- Files to create in step 3: `Dockerfile`, `compose.yaml` and `.dockerignore`.
+- Commands are in `README.md`. The images need about 1 GB of free disk space for the dev site, and up to 2 GB with the finished-site preview.
+- `npm audit` reports known issues in `svgo`, `css-what` and `domutils`, which Astro uses while building. They concern hostile SVG or HTML input, and this site only builds its own files. Update Astro when it moves to fixed versions; the suggested fix today is a downgrade.
 
 **Question 7, the live site:** Vercel normally builds the site itself, without our Docker image. Recommended: keep that, since the result is plain files served quickly and Docker covers all work on the PC. The alternative is [running our image on Vercel](https://vercel.com/blog/dockerfile-on-vercel), which keeps Docker everywhere but runs a server and uses metered computing time.
 
@@ -83,18 +84,20 @@ Vercel's free Hobby plan is for [personal or non-commercial use](https://vercel.
 
 A blog is left out until there are posts to put in it.
 
-### Projects (suggested 2026-12-23, waiting for approval)
+### Projects (approved 2026-12-23)
 
 Chosen from Mohammed's public GitHub repositories, plus Stallway, which has a public site but private code.
 
 | Order | Project | What it is | Built with | Needed first |
 |-------|---------|------------|------------|--------------|
 | 1 | EduSphere ([live](https://learning-system-blond.vercel.app), [code](https://github.com/mokraizem/Learning-System)) | Learning platform shared by several schools, with their data kept apart | NestJS, PostgreSQL, Redis, React | Screenshots from inside the app |
-| 2 | Stallway ([live](https://multi-vendor-e-commerce-marketplace-vert.vercel.app)) | Marketplace for many stores with one checkout | TypeScript, rest to confirm | Sample products; decide whether the code can be public |
+| 2 | Stallway ([live](https://multi-vendor-e-commerce-marketplace-vert.vercel.app)) | Marketplace for many stores with one checkout | Next.js, NestJS, PostgreSQL, Redis | Sample products; decide whether the code can be public |
 | 3 | HealthCareApp (private since 2026-12-23, so no code link) | Clinic appointments, prescriptions, lab tests and pharmacy orders | Laravel, MySQL, Tailwind CSS | A cleanup of the repository, a real README, screenshots |
 | 4 | Taybat | Restaurant page in English and Arabic | HTML, CSS, JavaScript | A live link, screenshots |
 
-- Every project page also needs Mohammed's own words on what they did personally.
+- **Captions** were written on 2026-12-23 from each project's code, and are in `src/content/projects`. SmartEletech has no repository, so its text comes from the CV.
+- **To confirm by Mohammed:** EduSphere and Stallway were mostly committed by Claude, so their pages describe the project, not who did what. The layout says "built with Claude as my coding assistant" for EduSphere, as the CV does.
+- **Not claimed:** Stallway's card payments were tested against a stand-in for Stripe only, and its live site has no products yet.
 - Left out: elecom (mostly unfinished), Chirper and the calculator (practice), the old portfolio.
 - Test counts and features come from each project's README and code. The tests were not run for this plan.
 
@@ -113,15 +116,15 @@ Problem, your role, what you built, the hardest decision, the result, then links
 
 ### Design direction
 
-**Fourth version, 2026-12-23:** [page layout](https://claude.ai/artifact/JsgjgFrebUuXdqE9k5YWLN). Mohammed chose the intro and the default colours. The rest of the page and the four projects still wait for approval. Earlier versions were rejected as plain (first), as Christmas-like (second) and for the cloth intro (third).
+**Approved by Mohammed on 2026-12-23:** [page layout](https://claude.ai/artifact/JsgjgFrebUuXdqE9k5YWLN).
 
 - **Idea:** the visitor presses a button and sees the work a backend does to answer it. Each section below has its own object.
 - **Tatreez patterns:** rows of triangles (al-hejab, the amulet) and nested diamonds. [Gaza Gifts](https://www.gazagifts.com/tatreez/regional-motifs-guide) lists the triangles among Gaza's motifs, in magenta, violet, green and yellow on indigo. It also says the amulet name is widely repeated but not documented, so the site should not state it as fact. The drawings are ours.
 - **Where the patterns go:** the market basket, the fruit bowl and the letter. The other objects are smooth, so the patterns stand out.
 - **Never use:** stars, trees, knitted texture, fringe, round red ornaments, or red with green. Together they looked like Christmas.
-- **Colour:** the site opens in Pomegranate (red, peach, plum, pale pink), chosen by Mohammed. Visitors can switch to Majdal (indigo, magenta, turquoise, apricot), Olive (lime, olive, blue) or Sea (coral, blue, navy). Each section is a full field of colour.
+- **Colour:** one palette, Pomegranate: red `#C21F3A`, peach `#FF9E7A`, plum `#571845`, pink `#FFD0DC`, paper `#FFF3F1`, deep `#2E0A1F`. No switcher. Each section is a full field of colour.
 - **Typeface:** Alexandria, a bold family with Latin and Arabic letters.
-- **Light and dark:** replaced by the colour schemes.
+- **Light and dark:** none. The site has one look.
 - Card radius, spacing and buttons still follow the design rules below. The colours no longer do: sections are separated by strong colour instead of `#F5F5F7`.
 
 | Section | 3D object | How it moves | What the visitor does |
@@ -224,95 +227,90 @@ Sources: [Layout](https://developer.apple.com/design/human-interface-guidelines/
 
 ### Motion plan
 
-**Mohammed's decision (2026-12-22): the site uses all five libraries.** Each one gets a single job, and no element is ever animated by two of them.
+**Mohammed's decision (2026-12-22): the site uses all five libraries.** Each has one job. No two of them write to the same element or value.
 
 | Library | Version | Its one job | Size added |
 |---------|---------|-------------|-----------|
-| [Motion](https://motion.dev/) | 15.0.3 | Hover and press feedback on buttons and links | 6.6 KB |
+| [Three.js](https://threejs.org/) | 0.188 | Draws the 3D object in every section | 135 KB with all eight scenes |
+| [GSAP](https://gsap.com/) with ScrollTrigger | 3.15.1 | Movement tied to scrolling | 40.9 KB |
+| [Anime.js](https://animejs.com/) | 5.1.0 | Sequences that play once after a click, inside the 3D scenes, and the 404 line drawing | 23.3 KB |
+| [Motion](https://motion.dev/) | 15.0.3 | Press and hover feedback on buttons and links | 6.6 KB |
 | [Lenis](https://lenis.dev/) | 1.3.32 | Smooth mouse-wheel scrolling | 6.2 KB |
-| [GSAP](https://gsap.com/) with ScrollTrigger | 3.15.1 | Animation tied to scroll position | 40.9 KB |
-| [Anime.js](https://animejs.com/) | 5.1.0 | Drawing SVG lines, and dragging parts of those drawings | 23.3 KB |
-| [Three.js](https://threejs.org/) | r188 | One 3D scene in the intro | 112.4 KB |
-| **All five** | | | **189.4 KB** |
+| **All five** | | | **about 212 KB** |
 
-**To redo in step 2c:** this section was written when only the intro had 3D. Every section now has it, so each library's job, the sizes and the phone rules below must be updated once the layout is approved. All five libraries stay.
-
-Sizes are ours: a small test file per library, using only the parts listed, minified and Brotli-compressed on 2026-12-22 and 2026-12-23. The real scenes and our own code will add some more.
+Sizes are Brotli-compressed. The Three.js figure was measured on 2026-12-23 from the approved layout's code, without its two screenshots. The others come from small test files.
 
 #### Where each one goes
 
-| Section | Library | What happens | Why it belongs there | Loads when |
-|---------|---------|--------------|----------------------|-----------|
-| Whole page | Lenis | The mouse wheel scrolls smoothly. Touch stays native. | Keeps the scroll-driven parts below from jumping with each wheel step | After the page has loaded, on devices with a mouse |
-| Header, buttons, links | Motion | Short press and hover response | Confirms that something can be clicked or was clicked | With the page |
-| Intro | Three.js | Mohammed's real project screens arranged in 3D, turned by dragging. No abstract shapes. | Shows real work before any scrolling. A still image of it is there from the start. | After the page has loaded and is idle, on wide screens only |
-| Selected work | GSAP | The screenshot stays in view and changes as each project's text scrolls past | Keeps each picture next to the words about it | With Lenis on devices with a mouse, just before the section on phones |
-| About | Anime.js | A line drawing of how a request travels through EduSphere draws itself once | The drawing order explains the order of the work | Just before the section is reached |
-| Experience | Motion | The list itself stays still. Roles respond to hover and click only. | People scan dates here, and movement gets in the way | With the page |
-| Contact | Motion | Button feedback only | Nothing competes with the email link | With the page |
-| Project pages | GSAP | One real screenshot zooms to the detail the text is describing | Points at the hardest decision in the project | Just before that image is reached |
-| 404 page | Anime.js | One small line drawing | Softens a dead end | With that page |
+| Section | On scroll (GSAP) | After a click (Anime.js) | On its own or by dragging (our Three.js code) |
+|---------|------------------|--------------------------|-----------------------------------------------|
+| Intro | None, so the button is never moving when someone reaches for it | The press, and the ball's trip from gate to screen | Cogs turn |
+| EduSphere | None | The front page slides aside | A room comes forward when pointed at |
+| Stallway | The view walks along the stalls | Walk back and Walk on | Drag to walk, basket swings |
+| HealthCareApp | None | One extra beat | Steady heartbeat, blocks press in under the pointer |
+| Taybat | None | The toss | Fruit rolls and settles |
+| About | The bead moves along the thread as the visitor scrolls | None | Parts follow the drag, with the thread |
+| Experience | The spools wind up to their length | The chosen spool spins | None |
+| Contact | None | The envelope opens and the letter rises | Envelope tilts toward the pointer |
+| 404 page | None | A broken line joins up | Drag the loose end |
 
-The 3D scene, drawing and screenshots need Mohammed's real projects (question 3). None of them is built with stand-in content.
+Lenis covers the whole page on devices with a mouse. Motion covers every button and link.
 
 #### Mouse interactions
 
-**Project rule (Mohammed, 2026-12-23): every section on the site can be interacted with using the mouse**, by clicking, hovering, double-clicking, dragging and so on. Each interaction suits what its section is for, so they are not all the same.
+**Project rule (Mohammed, 2026-12-23): every section on the site can be interacted with using the mouse.**
 
-| Section | Mouse interaction | What the visitor gets from it | Without a mouse |
-|---------|-------------------|-------------------------------|-----------------|
-| Header | Hover a link to preview the section's first line. Click to go there. | Knows what is there before jumping | Tap the link, or focus it with the keyboard |
-| Intro | Drag to turn the 3D project screens. Click one to open that project. | Browses real work straight away | Still image, with normal project links under it |
-| Selected work | Double-click a screenshot to see it full size. Click the title to open the project. | A close look without leaving the page | "View full size" button |
-| About | Drag the tools in the drawing, and the lines follow. Hover a tool to highlight the projects that used it. | Sees which tool was used where | Tap or focus a tool. A plain list holds the same facts. |
-| Experience | Hover a role to highlight its projects. Click it to open the details. | Dates stay easy to scan, with detail on request | Tap, or press Enter |
-| Contact | Click the email address to copy it. A separate button opens the mail app. | The address, without retyping it | Same buttons |
-| Footer | Click to switch between light and dark | Picks the look they prefer | Same button |
-| Project pages | Click a marked point on the screenshot to zoom in and read about that decision | Explores the work at their own pace | Tap, or Tab and Enter |
-| 404 page | Drag the loose end of a broken line back into place to go home | A small game out of a dead end | "Go to the home page" link |
+| Section | Mouse | Without a mouse |
+|---------|-------|-----------------|
+| Header | Click a link to go there | Tap, or Tab and Enter |
+| Intro | Press the big button | "Press the button" |
+| EduSphere | Click the front, point at a room | "Slide the front page" |
+| Stallway | Drag along the street | "Walk back" and "Walk on" |
+| HealthCareApp | Point to press blocks in, click for a beat | "Send an extra beat" |
+| Taybat | Click the bowl | "Toss the bowl" |
+| About | Drag any part | Arrow keys on each part's name |
+| Experience | Click a spool | Its name in the list |
+| Contact | Click the envelope | "Copy address" and "Open mail app" |
+| Project pages | The project's own object, as on the home page | The same buttons |
+| 404 page | Drag the loose end of the line | "Go to the home page" link |
 
-Rules for all of them:
-
-- Everything done by dragging or double-clicking can also be done with a single click, a tap or the keyboard. For dragging this is also an [accessibility requirement (WCAG 2.5.7)](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html).
-- Hover adds something extra. It never holds information that is found nowhere else.
-- Each one shows that it is there, with a visible button, a cursor change or a short hint. No custom cursor.
-- Dragging never blocks scrolling on a touch screen.
-- Double-click is used once only, on screenshots, where a single click does nothing. Elsewhere it would clash with click.
-- Anime.js handles dragging in About and on the 404 page. The intro's dragging is a few lines of our own inside the 3D scene. No new library is added.
-- The footer switch depends on having a dark mode, which is settled with the design direction.
+- Dragging always has a button or key that does the same ([WCAG 2.5.7](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html)), and never blocks scrolling on a touch screen.
+- Hover never holds information that is found nowhere else.
 
 #### How conflicts are avoided
 
-- GSAP, Anime.js and Motion can all do each other's jobs. The table above decides which one is used.
-- Where GSAP moves an element, Motion only touches the buttons and links inside it. Two libraries never write to the same element.
-- Lenis runs on GSAP's clock with ScrollTrigger connected to it, which is the setup Lenis documents. On devices with a mouse the two load together.
-- Sections that hold still while scrolling use CSS `position: sticky`, not GSAP pinning. Pinning adds spacer elements, which would move the page when GSAP loads late.
-- GSAP's ScrollSmoother is not used, because Lenis does that job. CSS scroll snapping is not used either, because Lenis does not support it.
-- Page changes are normal page loads, so each page starts clean and no old animations are left running.
+- GSAP and Anime.js only change numbers that a scene reads. The scene alone moves its objects. If a click starts while GSAP is moving the same number, the click wins until the next scroll.
+- Lenis runs on GSAP's clock with ScrollTrigger connected, the setup Lenis documents. GSAP's ScrollSmoother and CSS scroll snapping are not used.
+- Page changes are normal page loads, so nothing is left running.
 
-#### How it stays fast
+#### Speed: what was measured and what follows
 
-- The intro text and first image are plain HTML. They are never hidden while waiting for a script.
-- Only Motion's 6.6 KB loads with the page. The rest loads later, by section.
-- Phones never download Lenis or Three.js. Their full total is 70.8 KB.
-- Only `transform` and `opacity` are animated, plus the line drawing in SVG.
-- The 3D scene stops drawing when it is off screen or the tab is hidden. Resolution is capped at 1.5 times, and it uses one flat panel per screenshot, with no shadows or effects.
-- The still image stays in place until the 3D scene is ready. It stays if WebGL is missing or the scene fails.
+Measured on the layout on 2026-12-23, per scene:
 
-#### How it fits Apple's guidance
+| Scene | Objects | Triangles | Our code per frame |
+|-------|---------|-----------|--------------------|
+| Intro | 60 | 21,000 | 0.01 ms |
+| EduSphere | 69 | 14,200 | 0.04 ms |
+| Stallway | 204 | 18,900 | 0.01 ms |
+| HealthCareApp | 2 | 3,000 | 0.14 ms |
+| Taybat | 63 | 54,400 | 0.04 ms |
+| About | 25 | 14,700 | 0.01 ms |
+| Experience | 193 | 91,500 | 1.04 ms |
+| Contact | 8 | 90 | under 0.01 ms |
 
-- Apple says to [add motion purposefully](https://developer.apple.com/design/human-interface-guidelines/motion) and not for its own sake. So each section has at most one main effect, each with its own reason, and Experience moves only when used.
-- Feedback is short: 150 to 250 ms (ours). Nothing blocks reading or clicking, and no section uses a fade-and-slide entrance.
-- Card rules still hold: no shadow or border appears on hover.
-- Visitors who prefer reduced motion get the finished page with no movement. Only Motion is downloaded, and it is switched off. Every interaction still works through its click or button version. GSAP, Anime.js and Motion's plain JavaScript version do not do this by themselves, so our code checks the setting.
+- Our own code is not the slow part. Drawing is, and that depends on the graphics chip. **No real phone or graphics chip has been tested yet**, so there is no frame rate to report. That is measured in step 5b.
+- **Stallway and Experience:** too many separate objects. Repeated posts, stripes, goods and thread turns are drawn in groups instead.
+- **Experience and Taybat:** the most detailed shapes. The thread and fruit get about half the detail, then are compared with the approved look.
+- Only the scene on screen is drawn, one drawing surface is shared by all, resolution is capped at 1.5 times, and nothing is drawn in a hidden tab.
+- Text and a still picture of each object are in the page from the start. Three.js loads after that, and each scene is built just before it is reached.
+- Phones get the 3D too, since the approved phone layout has it. If a phone cannot keep about 30 frames a second, it keeps the still pictures.
+- Visitors who prefer reduced motion get still pictures, and the buttons show the end result without movement.
 
 #### Honest cost
 
-- One library, GSAP or Motion, could do nearly everything here except the 3D. Using three of them costs roughly 20 to 60 KB extra and three sets of code to maintain.
-- Three.js is about 60% of the total. It is the first thing to simplify if the site feels slow.
-- Smooth scrolling is a matter of taste, and some visitors dislike it. Lenis is easy to switch off.
-- The Lighthouse target of 95 is a goal, not a promise. It is measured after each library is added, and any library that breaks it is fixed before the next goes in.
-- GSAP is free, including for commercial sites, under [its own licence](https://gsap.com/standard-license) rather than an open-source one. The other four are MIT.
+- Three.js with our scenes is about two thirds of the total, and 3D in every section is heavy for a portfolio. The still pictures are what keep the first view fast.
+- The Lighthouse target of 95 is a goal, not a promise. It is measured after each library is added.
+- GSAP is free, including for commercial sites, under [its own licence](https://gsap.com/standard-license). The other four are MIT.
 
 ### Quality targets
 
@@ -335,8 +333,8 @@ Rules for all of them:
 - [x] 2b. Redesign with colour schemes and one 3D object per section
 - [x] 2b-2. Remove the Christmas look: new tatreez patterns and colours
 - [x] 2b-3. New intro: the machine under the button, with Pomegranate as the default colours
-- [ ] 2c. Mohammed approves the look, then the motion plan and mouse table are updated to match and tested for speed
-- [ ] 3. Set up the project in Docker: container files, Astro, `.gitignore` and README
+- [x] 2c. Look approved, one palette, captions written, motion plan and mouse table updated, scenes measured
+- [x] 3. Set up the project in Docker: container files, Astro, `.gitignore` and README (built and run in Docker by Claude; still to be run on Mohammed's PC)
 - [ ] 4. Design tokens, base layout, header and footer
 - [ ] 5. Home page sections, without animation
 - [ ] 5a. Click, tap and keyboard version of every interaction
@@ -366,3 +364,5 @@ Rules for all of them:
 | 2026-12-23 | HealthCareApp's repository is private. The site shows the project without a link to its code. |
 | 2026-12-23 | The cloth intro is rejected. Three new intro ideas were made to choose from. |
 | 2026-12-23 | Mohammed chose the intro "machine under the button" and the second palette, Pomegranate, as the default. |
+| 2026-12-23 | Design and the four projects approved. Only the second palette stays, with no switcher. |
+| 2026-12-23 | Captions come from the repositories, at Mohammed's request. |

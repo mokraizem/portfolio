@@ -1,0 +1,42 @@
+services:
+  dev:
+    build:
+      context: .
+      target: dev
+    ports:
+      - "127.0.0.1:4321:4321"
+    develop:
+      watch:
+        - action: sync
+          path: ./src
+          target: /app/src
+          initial_sync: true
+        - action: sync
+          path: ./public
+          target: /app/public
+          initial_sync: true
+        - action: sync+restart
+          path: ./astro.config.mjs
+          target: /app/astro.config.mjs
+        - action: rebuild
+          path: ./package-lock.json
+
+  # The finished site: docker compose up --build preview
+  preview:
+    profiles: [preview]
+    build:
+      context: .
+      target: preview
+    ports:
+      - "127.0.0.1:4322:4321"
+
+  # One-off npm commands that change package.json: docker compose run --rm npm install <name>
+  npm:
+    profiles: [tools]
+    image: node:26-slim
+    working_dir: /app
+    entrypoint: ["npm"]
+    command: ["install", "--package-lock-only"]
+    volumes:
+      - .:/app
+      - /app/node_modules

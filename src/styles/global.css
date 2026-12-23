@@ -1,0 +1,21 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/alexandria';
+
+/* Pomegranate, the one palette of the site (plan.md, section 4). */
+@theme {
+  --color-*: initial;
+  --color-red: #c21f3a;
+  --color-peach: #ff9e7a;
+  --color-plum: #571845;
+  --color-pink: #ffd0dc;
+  --color-paper: #fff3f1;
+  --color-deep: #2e0a1f;
+  --font-sans: 'Alexandria Variable', system-ui, sans-serif;
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+}

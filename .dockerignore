@@ -1,0 +1,8 @@
+node_modules
+dist
+.astro
+.git
+.env*
+*.log
+plan.md
+README.md
