@@ -2,7 +2,7 @@
 // only a few at a time, and each result is copied into that section's canvas.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { still, stopMovement } from '../scripts/motion-setting';
+import { onMovementChange, setStill, still } from '../scripts/motion-setting';
 
 export const palette = {
   red: '#c21f3a',
@@ -30,6 +30,8 @@ export interface Scene {
   grab?(pointer: Pointer): void;
   /** `across` is how far the pointer went, where 2 is the full width. */
   drag?(across: number, pointer: Pointer): void;
+  /** The pointer let go after a `grab`. */
+  drop?(): void;
 }
 
 export const damp = THREE.MathUtils.damp;
@@ -229,8 +231,13 @@ export function show(host: HTMLElement, view: Scene) {
     view.drag?.(across, pointer);
     if (view.drag) settle();
   });
-  canvas.addEventListener('pointerup', () => (held = false));
-  canvas.addEventListener('pointercancel', () => (held = false));
+  const release = () => {
+    held = false;
+    view.drop?.();
+    if (view.drag) settle();
+  };
+  canvas.addEventListener('pointerup', release);
+  canvas.addEventListener('pointercancel', release);
   canvas.addEventListener('pointerleave', () => (pointer.over = false));
   canvas.addEventListener('click', () => {
     if (travelled > 0.02) return;
@@ -260,7 +267,7 @@ export function show(host: HTMLElement, view: Scene) {
     last = now;
     // The first frames also prepare the shaders, so they do not count.
     if (++frames > 10 && frames <= 10 + FRAMES_TO_JUDGE) spent += Math.min(seconds, 0.2);
-    if (spent > SLOW_FRAME * FRAMES_TO_JUDGE) stopMovement();
+    if (spent > SLOW_FRAME * FRAMES_TO_JUDGE) setStill(true);
     if (still) return settle();
     view.update(Math.min(seconds, 0.05), pointer);
     draw();
@@ -271,15 +278,30 @@ export function show(host: HTMLElement, view: Scene) {
     if (!entered) view.enter?.();
     entered = true;
   };
-  new IntersectionObserver((entries) => {
+  let visible = false;
+  const start = () => {
     cancelAnimationFrame(request);
-    // Several changes can arrive at once. The last one is how things are now.
-    if (!entries.at(-1)!.isIntersecting) return;
-    enter();
-    if (still) return settle();
+    if (!visible || still) return;
     last = performance.now();
     request = requestAnimationFrame(loop);
+  };
+  new IntersectionObserver((entries) => {
+    // Several changes can arrive at once. The last one is how things are now.
+    visible = entries.at(-1)!.isIntersecting;
+    if (visible) {
+      enter();
+      settle();
+    }
+    start();
   }).observe(host);
+  onMovementChange(() => {
+    // Someone who presses play wants the movement, however slow the device is.
+    if (!still) {
+      frames = Infinity;
+      spent = 0;
+    }
+    start();
+  });
   if (still) {
     enter();
     settle();

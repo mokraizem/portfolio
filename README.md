@@ -20,4 +20,6 @@ Everything runs in Docker. Open Docker Desktop, then use `dev.bat` from this fol
 
 Edits in `src` and `public` show up in the browser by themselves.
 
+Vercel builds the live site and publishes every push to `main`.
+
 To add a project, add a Markdown file to `src/content/projects`.

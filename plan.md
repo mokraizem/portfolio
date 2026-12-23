@@ -24,7 +24,7 @@ Status: **planning**. The stack is chosen and the page layout is waiting for Moh
 | 4 | Which sites do you like the look of? (1 to 3 links) | |
 | 5 | Which languages: English only, or a second one? Is any of them right-to-left? | **Assumption:** English first. Arabic (right-to-left) can follow, so the typeface already has a matching Arabic version. |
 | 6 | Do you have a domain, a CV file and a photo you want used? | CV received; the improved version goes on the site. Domain, photo and LinkedIn still open. |
-| 7 | Does "Docker only" also cover the live site? Needed by step 9. | |
+| 7 | Does "Docker only" also cover the live site? | No. Mohammed asked for Vercel (2026-12-23). Vercel builds the live site; Docker is for everything on the PC. |
 
 ## 3. Tech stack
 
@@ -47,7 +47,7 @@ Status: **planning**. The stack is chosen and the page layout is waiting for Moh
 | Animation | Lenis, Three.js, GSAP, Anime.js and Motion | All five are Mohammed's choice. Each has one job, see the motion plan in section 4. |
 | Contact | Email link and social links | A form is a later addition, since it needs a service behind it. |
 | Environment | Docker, with Node.js 26 (`node:26-slim`) | Node.js 26 is the current long-term support version. |
-| Hosting | Vercel, deployed from GitHub on each push | Open: see question 7 and the note on the free plan below. |
+| Hosting | Vercel, deployed from GitHub on each push | Chosen. See the note on the free plan below. |
 
 Versions were checked on the npm registry on 2026-12-22.
 
@@ -71,7 +71,7 @@ Vercel's free Hobby plan is for [personal or non-commercial use](https://vercel.
 - Commands are in `README.md`. The images need about 1 GB of free disk space for the dev site, and up to 2 GB with the finished-site preview.
 - `npm audit` reports known issues in `svgo`, `css-what` and `domutils`, which Astro uses while building. They concern hostile SVG or HTML input, and this site only builds its own files. Update Astro when it moves to fixed versions; the suggested fix today is a downgrade.
 
-**Question 7, the live site:** Vercel normally builds the site itself, without our Docker image. Recommended: keep that, since the result is plain files served quickly and Docker covers all work on the PC. The alternative is [running our image on Vercel](https://vercel.com/blog/dockerfile-on-vercel), which keeps Docker everywhere but runs a server and uses metered computing time.
+**The live site:** Vercel builds it from GitHub, without our Docker image, and serves plain files. The site takes its own address for share links from Vercel, so a new domain needs no code change.
 
 ## 4. Front-end plan (draft)
 
@@ -243,7 +243,7 @@ Sources: [Layout](https://developer.apple.com/design/human-interface-guidelines/
 |---------|---------|-------------|-----------|
 | [Three.js](https://threejs.org/) | 0.188 | Draws the 3D object in every section | 135 KB with all eight scenes |
 | [GSAP](https://gsap.com/) with ScrollTrigger | 3.15.1 | Movement tied to scrolling | 40.9 KB |
-| [Anime.js](https://animejs.com/) | 5.1.0 | Sequences that play once after a click, inside the 3D scenes, and the 404 line drawing | 23.3 KB |
+| [Anime.js](https://animejs.com/) | 5.1.0 | Sequences that play once after a click, inside the 3D scenes, and the 404 plug | 23.3 KB |
 | [Motion](https://motion.dev/) | 15.0.3 | Press and hover feedback on buttons and links | 6.6 KB |
 | [Lenis](https://lenis.dev/) | 1.3.32 | Smooth mouse-wheel scrolling | 6.2 KB |
 | **All five** | | | **about 212 KB** |
@@ -262,7 +262,7 @@ Sizes are Brotli-compressed. The Three.js figure was measured on 2026-12-23 from
 | About | The bead moves along the thread as the visitor scrolls | None | Parts follow the drag, with the thread |
 | Experience | The spools wind up to their length | The chosen spool spins | None |
 | Contact | None | The envelope opens and the letter rises | Envelope tilts toward the pointer |
-| 404 page | None | A broken line joins up | Drag the loose end |
+| 404 page | None | The plug slides into its socket or out of it | Plug and cable follow the drag, and the records move while connected |
 
 Lenis covers the whole page on devices with a mouse. Motion covers every button and link.
 
@@ -282,7 +282,7 @@ Lenis covers the whole page on devices with a mouse. Motion covers every button 
 | Experience | Click a spool | Its name in the list |
 | Contact | Click the envelope | "Copy address" and "Open mail app" |
 | Project pages | The project's own object, as on the home page | The same buttons |
-| 404 page | Drag the loose end of the line | "Go to the home page" link |
+| 404 page | Drag the plug into the socket | "Plug it in" button, "Go to the home page" link |
 
 - Dragging always has a button or key that does the same ([WCAG 2.5.7](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html)), and never blocks scrolling on a touch screen.
 - Hover never holds information that is found nowhere else.
@@ -335,7 +335,7 @@ Measured on the layout on 2026-12-23, per scene:
 - Works from 360 px phones up to wide desktops.
 - Fully usable by keyboard, visible focus, text contrast at WCAG AA, reduced-motion setting respected.
 - Lighthouse 95 or higher in all four categories on mobile.
-- Title, description and share image on every page, plus a sitemap.
+- Title, description and share image on every page. No sitemap: the home page links to all four project pages.
 - Images sized and compressed, with alt text.
 
 ## 5. Steps
@@ -360,9 +360,9 @@ Measured on the layout on 2026-12-23, per scene:
 - [x] 5b. The other seven 3D objects with their buttons, dragging and arrow keys. GSAP moves Stallway, About and Experience with the scroll, and Lenis smooths the mouse wheel
 - [x] 6. Project pages, with text written from each project's code
 - [ ] 6b. "My part" on each project page, from Mohammed's answers, and screenshots
-- [ ] 7. A way to pause movement that runs by itself (WCAG 2.2.2), then responsive, accessibility, speed and "No AI slop" checks, and every interaction tried with mouse, touch and keyboard
-- [ ] 8. Search and share details, 404 page
-- [ ] 9. Answer question 7, deploy and connect the domain
+- [x] 7. A way to pause movement that runs by itself (WCAG 2.2.2), then responsive, accessibility, speed and "No AI slop" checks, and every interaction tried with mouse and keyboard. Touch is part of step 10
+- [x] 8. Search and share details, 404 page
+- [ ] 9. Deploy to Vercel after the push, then connect a domain if Mohammed gets one
 - [ ] 10. Final check on a real phone and computer
 
 ## 6. Decision log
@@ -387,3 +387,5 @@ Measured on the layout on 2026-12-23, per scene:
 | 2026-12-23 | Design and the four projects approved. Only the second palette stays, with no switcher. |
 | 2026-12-23 | Captions come from the repositories, at Mohammed's request. |
 | 2026-12-23 | `dev.bat` runs every Docker command. |
+| 2026-12-23 | Mohammed asked to deploy to Vercel once everything is pushed. This answers question 7. |
+| 2026-12-23 | A button at the bottom right pauses all movement and remembers the choice. |

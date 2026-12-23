@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Still from '../components/Still.astro';
+---
+
+<Base title="Page not found, Mohammed Kraizem" description="This address leads nowhere.">
+  <main class="bg-pink flex min-h-dvh flex-col">
+    <Nav home="/" />
+    <div class="flex grow flex-col justify-center">
+      <div class="flex flex-col items-start gap-5 px-gutter pt-12">
+        <h1 class="title max-w-[900px] text-[clamp(38px,6vw,76px)]">This address isn’t plugged into anything</h1>
+        <p class="max-w-[520px] text-lg" aria-live="polite" data-plugged>
+          The page moved, or the link has a typo. Drag the plug back to its socket, or start again from the home page.
+        </p>
+        <p class="flex flex-wrap gap-x-6 gap-y-3">
+          <a class="button bg-deep text-paper" href="/">Go to the home page</a>
+          <button class="link" type="button" data-action="plugIn">Plug it in</button>
+        </p>
+      </div>
+      <div class="relative h-[clamp(320px,42vw,540px)]" data-scene="plug">
+        <Still
+          name="plug"
+          alt="A browser window whose cable lies on the floor, next to the socket it came out of."
+          class="h-full"
+          eager
+        />
+      </div>
+    </div>
+  </main>
+</Base>
+
+<script>
+  import { mount } from '../scripts/mount';
+
+  const text = document.querySelector('[data-plugged]')!;
+  const button = document.querySelector('[data-action="plugIn"]')!;
+  const before = text.textContent;
+  mount('plug', async () =>
+    (await import('../three/plug')).createPlug((joined) => {
+      text.textContent = joined ? 'It’s connected again. The page is still missing, but the home page is there.' : before;
+      button.textContent = joined ? 'Pull it out' : 'Plug it in';
+    }),
+  );
+</script>

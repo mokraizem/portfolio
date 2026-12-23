@@ -1,5 +1,5 @@
 import type { Scene } from '../three/stage';
-import { still } from './motion-setting';
+import { onMovementChange, still } from './motion-setting';
 
 /**
  * Swaps a section's still picture for its 3D scene, shortly before it is reached.
@@ -8,7 +8,7 @@ import { still } from './motion-setting';
  */
 export function mount<Made extends { view: Scene }>(name: string, make: () => Promise<Made>) {
   const host = document.querySelector<HTMLElement>(`[data-scene="${name}"]`)!;
-  const buttons = host.closest('header, article, section')!.querySelectorAll<HTMLButtonElement>('[data-action]');
+  const buttons = host.closest('header, article, section, main')!.querySelectorAll<HTMLButtonElement>('[data-action]');
 
   async function load() {
     const [{ show }, made] = await Promise.all([
@@ -41,7 +41,10 @@ export function mount<Made extends { view: Scene }>(name: string, make: () => Pr
     ),
   );
 
-  if (!still) {
+  let watching = false;
+  const begin = () => {
+    if (still || watching) return;
+    watching = true;
     const watch = () =>
       new IntersectionObserver(
         (entries, observer) => {
@@ -53,6 +56,8 @@ export function mount<Made extends { view: Scene }>(name: string, make: () => Pr
       ).observe(host);
     if (document.readyState === 'complete') watch();
     else addEventListener('load', watch, { once: true });
-  }
+  };
+  begin();
+  onMovementChange(begin);
   return use;
 }

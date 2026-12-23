@@ -32,7 +32,7 @@ const { Content } = await render(project);
 const street = scene === 'market';
 ---
 
-<Base title={`${name}, a project by Mohammed Kraizem`} description={caption}>
+<Base title={`${name}, a project by Mohammed Kraizem`} description={caption} share={project.id}>
   <header class={field}>
     <Nav home="/" />
     <div class:list={['grid items-center pt-10', !street && 'min-[900px]:grid-cols-[5fr_7fr]']}>

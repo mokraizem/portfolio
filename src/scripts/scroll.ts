@@ -1,7 +1,7 @@
 // Everything tied to scrolling: GSAP says how far, Lenis makes the mouse wheel smooth.
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { onStop, still } from './motion-setting';
+import { onMovementChange, still } from './motion-setting';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -20,16 +20,21 @@ export function onScroll(
   end: string,
   report: (progress: number, change: number) => void,
 ) {
-  if (still) return report(1, 0);
   let last = 0;
   const update = ({ progress }: ScrollTrigger) => {
-    report(progress, progress - last);
+    if (!still) report(progress, progress - last);
     last = progress;
   };
   // The refresh reports a scene that is already part of the way through when it is added.
-  const trigger = ScrollTrigger.create({ trigger: `[data-scene="${name}"]`, start, end, onUpdate: update, onRefresh: update });
-  onStop(() => {
-    trigger.kill();
-    report(1, 0);
+  const trigger = ScrollTrigger.create({
+    trigger: `[data-scene="${name}"]`,
+    start,
+    end,
+    onUpdate: update,
+    onRefresh: update,
   });
+  // Without movement, nothing is left half done.
+  const apply = () => report(still ? 1 : trigger.progress, 0);
+  if (still) apply();
+  onMovementChange(apply);
 }
