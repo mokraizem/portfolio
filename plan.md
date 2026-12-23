@@ -91,7 +91,7 @@ Chosen from Mohammed's public GitHub repositories, plus Stallway, which has a pu
 |-------|---------|------------|------------|--------------|
 | 1 | EduSphere ([live](https://learning-system-blond.vercel.app), [code](https://github.com/mokraizem/Learning-System)) | Learning platform shared by several schools, with their data kept apart | NestJS, PostgreSQL, Redis, React | Screenshots from inside the app |
 | 2 | Stallway ([live](https://multi-vendor-e-commerce-marketplace-vert.vercel.app)) | Marketplace for many stores with one checkout | TypeScript, rest to confirm | Sample products; decide whether the code can be public |
-| 3 | HealthCareApp | Clinic appointments, prescriptions, lab tests and pharmacy orders | Laravel, MySQL, Tailwind CSS | A cleanup of the repository, a real README, screenshots |
+| 3 | HealthCareApp (private since 2026-12-23, so no code link) | Clinic appointments, prescriptions, lab tests and pharmacy orders | Laravel, MySQL, Tailwind CSS | A cleanup of the repository, a real README, screenshots |
 | 4 | Taybat | Restaurant page in English and Arabic | HTML, CSS, JavaScript | A live link, screenshots |
 
 - Every project page also needs Mohammed's own words on what they did personally.
@@ -113,22 +113,24 @@ Problem, your role, what you built, the hardest decision, the result, then links
 
 ### Design direction
 
-**Second version, 2026-12-23, waiting for approval:** [page layout](https://claude.ai/artifact/JsgjgFrebUuXdqE9k5YWLN). Mohammed rejected the first version as plain. This one is built with working 3D.
+**Fourth version, 2026-12-23:** [page layout](https://claude.ai/artifact/JsgjgFrebUuXdqE9k5YWLN). Mohammed chose the intro and the default colours. The rest of the page and the four projects still wait for approval. Earlier versions were rejected as plain (first), as Christmas-like (second) and for the cloth intro (third).
 
-- **Idea:** embroidery. A backend developer works on the side people don't see, like the back of a cloth. The stitched stars and trees are our own drawings in the style of Palestinian tatreez, not copies of named patterns.
-- **One material:** 3D objects carry a cross-stitch texture, so the sections belong together although each object and movement is different.
-- **Colour:** four schemes that the visitor can switch: Pomegranate (default), Majdal, Olive and Sea. Each section is a full field of colour. Majdal uses the pink and turquoise of [Majdalawi weaving](https://www.wikiwand.com/en/articles/Majdalawi_weaving), which weavers brought to Gaza.
+- **Idea:** the visitor presses a button and sees the work a backend does to answer it. Each section below has its own object.
+- **Tatreez patterns:** rows of triangles (al-hejab, the amulet) and nested diamonds. [Gaza Gifts](https://www.gazagifts.com/tatreez/regional-motifs-guide) lists the triangles among Gaza's motifs, in magenta, violet, green and yellow on indigo. It also says the amulet name is widely repeated but not documented, so the site should not state it as fact. The drawings are ours.
+- **Where the patterns go:** the market basket, the fruit bowl and the letter. The other objects are smooth, so the patterns stand out.
+- **Never use:** stars, trees, knitted texture, fringe, round red ornaments, or red with green. Together they looked like Christmas.
+- **Colour:** the site opens in Pomegranate (red, peach, plum, pale pink), chosen by Mohammed. Visitors can switch to Majdal (indigo, magenta, turquoise, apricot), Olive (lime, olive, blue) or Sea (coral, blue, navy). Each section is a full field of colour.
 - **Typeface:** Alexandria, a bold family with Latin and Arabic letters.
 - **Light and dark:** replaced by the colour schemes.
 - Card radius, spacing and buttons still follow the design rules below. The colours no longer do: sections are separated by strong colour instead of `#F5F5F7`.
 
 | Section | 3D object | How it moves | What the visitor does |
 |---------|-----------|--------------|-----------------------|
-| Intro | A stitched cloth with Mohammed's name | Hangs and ripples | Drag to turn it over, double-click to add a star, switch the name to Arabic |
-| EduSphere | A house whose front is the real sign-in page, with one room per school | The front slides aside, people move only inside their own room | Click the front, point at a room to pull it out |
+| Intro | A big button above the ground and the machine under it: a gate (checks), cogs (logic), drawers (records) and a screen | A ball runs through the machine and the screen shows an answer | Press the button; the view follows the pointer |
+| EduSphere | A flat-roofed building with water tanks, whose front is the real sign-in page, with one room per school | The front slides aside, people move only inside their own room | Click the front, point at a room to pull it out |
 | Stallway | A street of market stalls and one basket | The view walks along the street and the basket fills | Drag to walk |
 | HealthCareApp | A medical cross made of blocks | A heartbeat travels through it | Point to press it in, click for a beat |
-| Taybat | A bowl of fruit | Fruit falls and rolls | Click to toss it |
+| Taybat | An embroidered bowl of oranges, lemons, pears and bananas | Fruit falls and rolls | Click to toss it |
 | About | Browser, gate, cogs, database and queue on one thread | A bead runs along the thread and each part reacts | Drag any part, or use the arrow keys |
 | Experience | Spools of thread, as long as the years they cover | A spool spins and unwinds | Click a spool or its name |
 | Contact | An envelope | Opens and the letter rises | Click it, copy the address |
@@ -331,6 +333,8 @@ Rules for all of them:
 - [x] 1f. Plan the Docker setup
 - [x] 2a. Draft the design direction and page layout
 - [x] 2b. Redesign with colour schemes and one 3D object per section
+- [x] 2b-2. Remove the Christmas look: new tatreez patterns and colours
+- [x] 2b-3. New intro: the machine under the button, with Pomegranate as the default colours
 - [ ] 2c. Mohammed approves the look, then the motion plan and mouse table are updated to match and tested for speed
 - [ ] 3. Set up the project in Docker: container files, Astro, `.gitignore` and README
 - [ ] 4. Design tokens, base layout, header and footer
@@ -358,3 +362,7 @@ Rules for all of them:
 | 2026-12-23 | Proposed, not yet approved: four projects, a black-and-white look with IBM Plex Sans, and the first page layout. |
 | 2026-12-23 | First layout rejected as plain. Rules added: every section unique, impressive, with its own 3D object and movement, and no AI slop. |
 | 2026-12-23 | Proposed, not yet approved: embroidery idea, four colour schemes, Alexandria typeface. Replaces the black-and-white look. |
+| 2026-12-23 | Keep the 3D objects, animations and embroidery idea. Change the tatreez patterns and colours, because they looked like Christmas. |
+| 2026-12-23 | HealthCareApp's repository is private. The site shows the project without a link to its code. |
+| 2026-12-23 | The cloth intro is rejected. Three new intro ideas were made to choose from. |
+| 2026-12-23 | Mohammed chose the intro "machine under the button" and the second palette, Pomegranate, as the default. |
