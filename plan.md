@@ -1,7 +1,7 @@
 # Portfolio: plan
 
 Last updated: 2026-12-23
-Status: **planning**. The stack is chosen. No site code until the open questions and the design direction are settled.
+Status: **planning**. The stack is chosen and the page layout is waiting for Mohammed's approval. No site code before that.
 
 ## 1. Working rules
 
@@ -10,6 +10,7 @@ Status: **planning**. The stack is chosen. No site code until the open questions
 - This file is the single record. Every decision, change and finished step is written here.
 - No AI slop: every page and section is checked against the "No AI slop" list in section 4 before it is called done.
 - Docker only: installing packages, the dev server, builds and checks all run in containers. Nothing is installed directly on the PC. Details are in section 3.
+- Every section is unique, impressive to look at, and has its own 3D object, animation and movement. No two sections move the same way.
 - Every section responds to the mouse, as listed under "Mouse interactions" in section 4.
 - Work goes one step at a time. Each step ends with something to look at and one commit.
 
@@ -17,12 +18,12 @@ Status: **planning**. The stack is chosen. No site code until the open questions
 
 | # | Question | Answer |
 |---|----------|--------|
-| 1 | What do you do, and what role or work should the site win you? | |
-| 2 | Who is it mainly for: employers, freelance clients, or both? | |
-| 3 | Which 3 to 5 projects should it show? (name, link, one line each) | |
+| 1 | What do you do, and what role or work should the site win you? | Web developer, backend first (CV). **Assumption:** a junior backend or full-stack role. |
+| 2 | Who is it mainly for: employers, freelance clients, or both? | **Assumption:** employers. The CV is written for a job. |
+| 3 | Which 3 to 5 projects should it show? (name, link, one line each) | **Suggested:** EduSphere, Stallway, HealthCareApp, Taybat. See "Projects" in section 4. |
 | 4 | Which sites do you like the look of? (1 to 3 links) | |
-| 5 | Which languages: English only, or a second one? Is any of them right-to-left? | |
-| 6 | Do you have a domain, a CV file and a photo you want used? | |
+| 5 | Which languages: English only, or a second one? Is any of them right-to-left? | **Assumption:** English first. Arabic (right-to-left) can follow, so the typeface already has a matching Arabic version. |
+| 6 | Do you have a domain, a CV file and a photo you want used? | CV received; the improved version goes on the site. Domain, photo and LinkedIn still open. |
 | 7 | Does "Docker only" also cover the live site? Needed by step 9. | |
 
 ## 3. Tech stack
@@ -82,14 +83,29 @@ Vercel's free Hobby plan is for [personal or non-commercial use](https://vercel.
 
 A blog is left out until there are posts to put in it.
 
+### Projects (suggested 2026-12-23, waiting for approval)
+
+Chosen from Mohammed's public GitHub repositories, plus Stallway, which has a public site but private code.
+
+| Order | Project | What it is | Built with | Needed first |
+|-------|---------|------------|------------|--------------|
+| 1 | EduSphere ([live](https://learning-system-blond.vercel.app), [code](https://github.com/mokraizem/Learning-System)) | Learning platform shared by several schools, with their data kept apart | NestJS, PostgreSQL, Redis, React | Screenshots from inside the app |
+| 2 | Stallway ([live](https://multi-vendor-e-commerce-marketplace-vert.vercel.app)) | Marketplace for many stores with one checkout | TypeScript, rest to confirm | Sample products; decide whether the code can be public |
+| 3 | HealthCareApp | Clinic appointments, prescriptions, lab tests and pharmacy orders | Laravel, MySQL, Tailwind CSS | A cleanup of the repository, a real README, screenshots |
+| 4 | Taybat | Restaurant page in English and Arabic | HTML, CSS, JavaScript | A live link, screenshots |
+
+- Every project page also needs Mohammed's own words on what they did personally.
+- Left out: elecom (mostly unfinished), Chirper and the calculator (practice), the old portfolio.
+- Test counts and features come from each project's README and code. The tests were not run for this plan.
+
 ### Home page, top to bottom
 
-1. **Header**: name, links to Work, About and Contact, CV button.
-2. **Intro**: name, what you do, one specific sentence, one main button.
+1. **Header**: name, links to Work, About, Experience and Contact.
+2. **Intro**: name, what you do, one specific sentence, one main button and a CV link.
 3. **Selected work**: 3 to 5 projects, strongest first.
 4. **About**: short background and the tools you actually use.
 5. **Experience**: roles or education, newest first.
-6. **Contact**: email, GitHub, LinkedIn.
+6. **Contact**: email, GitHub, and LinkedIn if there is one. No phone number until Mohammed confirms which one is right.
 
 ### Project page
 
@@ -97,7 +113,27 @@ Problem, your role, what you built, the hardest decision, the result, then links
 
 ### Design direction
 
-Cards, spacing and borders are settled in the design rules below. Waiting on questions 1 and 4 for the rest: accent colour, typefaces, light and dark mode, and one memorable visual idea.
+**Second version, 2026-12-23, waiting for approval:** [page layout](https://claude.ai/artifact/JsgjgFrebUuXdqE9k5YWLN). Mohammed rejected the first version as plain. This one is built with working 3D.
+
+- **Idea:** embroidery. A backend developer works on the side people don't see, like the back of a cloth. The stitched stars and trees are our own drawings in the style of Palestinian tatreez, not copies of named patterns.
+- **One material:** 3D objects carry a cross-stitch texture, so the sections belong together although each object and movement is different.
+- **Colour:** four schemes that the visitor can switch: Pomegranate (default), Majdal, Olive and Sea. Each section is a full field of colour. Majdal uses the pink and turquoise of [Majdalawi weaving](https://www.wikiwand.com/en/articles/Majdalawi_weaving), which weavers brought to Gaza.
+- **Typeface:** Alexandria, a bold family with Latin and Arabic letters.
+- **Light and dark:** replaced by the colour schemes.
+- Card radius, spacing and buttons still follow the design rules below. The colours no longer do: sections are separated by strong colour instead of `#F5F5F7`.
+
+| Section | 3D object | How it moves | What the visitor does |
+|---------|-----------|--------------|-----------------------|
+| Intro | A stitched cloth with Mohammed's name | Hangs and ripples | Drag to turn it over, double-click to add a star, switch the name to Arabic |
+| EduSphere | A house whose front is the real sign-in page, with one room per school | The front slides aside, people move only inside their own room | Click the front, point at a room to pull it out |
+| Stallway | A street of market stalls and one basket | The view walks along the street and the basket fills | Drag to walk |
+| HealthCareApp | A medical cross made of blocks | A heartbeat travels through it | Point to press it in, click for a beat |
+| Taybat | A bowl of fruit | Fruit falls and rolls | Click to toss it |
+| About | Browser, gate, cogs, database and queue on one thread | A bead runs along the thread and each part reacts | Drag any part, or use the arrow keys |
+| Experience | Spools of thread, as long as the years they cover | A spool spins and unwinds | Click a spool or its name |
+| Contact | An envelope | Opens and the letter rises | Click it, copy the address |
+
+The layout's source is in the project files under `layout/`. It is a prototype of the look, not the site's code.
 
 ### No AI slop
 
@@ -197,6 +233,8 @@ Sources: [Layout](https://developer.apple.com/design/human-interface-guidelines/
 | [Three.js](https://threejs.org/) | r188 | One 3D scene in the intro | 112.4 KB |
 | **All five** | | | **189.4 KB** |
 
+**To redo in step 2c:** this section was written when only the intro had 3D. Every section now has it, so each library's job, the sizes and the phone rules below must be updated once the layout is approved. All five libraries stay.
+
 Sizes are ours: a small test file per library, using only the parts listed, minified and Brotli-compressed on 2026-12-22 and 2026-12-23. The real scenes and our own code will add some more.
 
 #### Where each one goes
@@ -207,7 +245,7 @@ Sizes are ours: a small test file per library, using only the parts listed, mini
 | Header, buttons, links | Motion | Short press and hover response | Confirms that something can be clicked or was clicked | With the page |
 | Intro | Three.js | Mohammed's real project screens arranged in 3D, turned by dragging. No abstract shapes. | Shows real work before any scrolling. A still image of it is there from the start. | After the page has loaded and is idle, on wide screens only |
 | Selected work | GSAP | The screenshot stays in view and changes as each project's text scrolls past | Keeps each picture next to the words about it | With Lenis on devices with a mouse, just before the section on phones |
-| About | Anime.js | One line drawing of how Mohammed's tools connect in a real project draws itself once | The drawing order explains the order of the work | Just before the section is reached |
+| About | Anime.js | A line drawing of how a request travels through EduSphere draws itself once | The drawing order explains the order of the work | Just before the section is reached |
 | Experience | Motion | The list itself stays still. Roles respond to hover and click only. | People scan dates here, and movement gets in the way | With the page |
 | Contact | Motion | Button feedback only | Nothing competes with the email link | With the page |
 | Project pages | GSAP | One real screenshot zooms to the detail the text is describing | Points at the hardest decision in the project | Just before that image is reached |
@@ -291,7 +329,9 @@ Rules for all of them:
 - [x] 1d. Plan where each animation library is used
 - [x] 1e. Choose a mouse interaction for every section
 - [x] 1f. Plan the Docker setup
-- [ ] 2. Agree the design direction and page layout
+- [x] 2a. Draft the design direction and page layout
+- [x] 2b. Redesign with colour schemes and one 3D object per section
+- [ ] 2c. Mohammed approves the look, then the motion plan and mouse table are updated to match and tested for speed
 - [ ] 3. Set up the project in Docker: container files, Astro, `.gitignore` and README
 - [ ] 4. Design tokens, base layout, header and footer
 - [ ] 5. Home page sections, without animation
@@ -315,3 +355,6 @@ Rules for all of them:
 | 2026-12-22 | No AI slop, checked for every section before it is done. |
 | 2026-12-23 | Every section responds to the mouse. Experience is no longer fully still. |
 | 2026-12-23 | Docker is the only environment for the project. |
+| 2026-12-23 | Proposed, not yet approved: four projects, a black-and-white look with IBM Plex Sans, and the first page layout. |
+| 2026-12-23 | First layout rejected as plain. Rules added: every section unique, impressive, with its own 3D object and movement, and no AI slop. |
+| 2026-12-23 | Proposed, not yet approved: embroidery idea, four colour schemes, Alexandria typeface. Replaces the black-and-white look. |
