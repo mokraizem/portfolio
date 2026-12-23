@@ -104,12 +104,13 @@ Chosen from Mohammed's public GitHub repositories, plus Stallway, which has a pu
 
 ### Home page, top to bottom
 
-1. **Header**: name, links to Work, About, Experience and Contact.
+1. **Header**: name, links to Work, About, Skills, Experience and Contact.
 2. **Intro**: name, what you do, one specific sentence, one main button and a CV link.
 3. **Selected work**: 3 to 5 projects, strongest first.
 4. **About**: short background and the tools you actually use.
-5. **Experience**: roles or education, newest first.
-6. **Contact**: email, GitHub, and LinkedIn if there is one. No phone number until Mohammed confirms which one is right.
+5. **Skills**: skills, levels, languages and the full list from Mohammed's old site, and three courses.
+6. **Experience**: roles or education, newest first.
+7. **Contact**: email, GitHub, and LinkedIn if there is one. No phone number until Mohammed confirms which one is right.
 
 ### Project page
 
@@ -145,6 +146,7 @@ Each page keeps the project's colour and 3D object from the home page, then has 
 | HealthCareApp | A medical cross made of blocks | A heartbeat travels through it | Point to press it in, click for a beat |
 | Taybat | An embroidered bowl of oranges, lemons, pears and bananas | Fruit falls and rolls | Click to toss it |
 | About | Browser, gate, cogs, database and queue on one thread | A bead runs along the thread and each part reacts | Drag any part, or use the arrow keys |
+| Skills | A hanging mobile. A heavier piece is a skill known better | Taking one piece off tips the rest | Drag a piece off, or press its name |
 | Experience | Spools of thread, as long as the years they cover | A spool spins and unwinds | Click a spool or its name |
 | Contact | An envelope | Opens and the letter rises | Click it, copy the address |
 
@@ -260,6 +262,7 @@ Sizes are Brotli-compressed. The Three.js figure was measured on 2026-12-23 from
 | HealthCareApp | None | One extra beat | Steady heartbeat, blocks press in under the pointer |
 | Taybat | None | The toss | Fruit rolls and settles |
 | About | The bead moves along the thread as the visitor scrolls | None | Parts follow the drag, with the thread |
+| Skills | None | None | Arms balance by their real weight, pieces swing and fall |
 | Experience | The spools wind up to their length | The chosen spool spins | None |
 | Contact | None | The envelope opens and the letter rises | Envelope tilts toward the pointer |
 | 404 page | None | The plug slides into its socket or out of it | Plug and cable follow the drag, and the records move while connected |
@@ -279,6 +282,7 @@ Lenis covers the whole page on devices with a mouse. Motion covers every button 
 | HealthCareApp | Point to press blocks in, click for a beat | "Send an extra beat" |
 | Taybat | Click the bowl | "Toss the bowl" |
 | About | Drag any part | Arrow keys on each part's name |
+| Skills | Drag a piece off, click it to spin it or hang it back | Its name in the list, and "Hang everything back" |
 | Experience | Click a spool | Its name in the list |
 | Contact | Click the envelope | "Copy address" and "Open mail app" |
 | Project pages | The project's own object, as on the home page | The same buttons |
@@ -362,7 +366,8 @@ Measured on the layout on 2026-12-23, per scene:
 - [ ] 6b. "My part" on each project page, from Mohammed's answers, and screenshots
 - [x] 7. A way to pause movement that runs by itself (WCAG 2.2.2), then responsive, accessibility, speed and "No AI slop" checks, and every interaction tried with mouse and keyboard. Touch is part of step 10
 - [x] 8. Search and share details, 404 page
-- [ ] 9. Deploy to Vercel after the push, then connect a domain if Mohammed gets one
+- [x] 9. Deploy to Vercel: https://mokraizem.vercel.app. Each push to `main` publishes by itself. A domain can be connected later
+- [x] 9b. Skills section with courses, and its navbar link. The spelling "Vision+ Academy" is still to be confirmed
 - [ ] 10. Final check on a real phone and computer
 
 ## 6. Decision log
@@ -389,3 +394,5 @@ Measured on the layout on 2026-12-23, per scene:
 | 2026-12-23 | `dev.bat` runs every Docker command. |
 | 2026-12-23 | Mohammed asked to deploy to Vercel once everything is pushed. This answers question 7. |
 | 2026-12-23 | A button at the bottom right pauses all movement and remembers the choice. |
+| 2026-12-23 | The site is live on Vercel at https://mokraizem.vercel.app. |
+| 2026-12-23 | Skills section approved: a hanging mobile, with everything from the old site. Percentages are labelled as Mohammed's own estimate. |

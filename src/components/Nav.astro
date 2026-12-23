@@ -6,10 +6,11 @@ interface Props {
 const { home = '' } = Astro.props;
 ---
 
-<nav aria-label="Main" class="flex flex-wrap gap-x-[18px] px-gutter pt-5 sm:gap-x-6">
+<nav aria-label="Main" class="flex flex-wrap gap-x-[14px] px-gutter pt-5 text-[15px] sm:gap-x-6 sm:text-[17px]">
   {home && <a class="link" href={home}>Home</a>}
   <a class="link" href={`${home}#work`}>Work</a>
   <a class="link" href={`${home}#about`}>About</a>
+  <a class="link" href={`${home}#skills`}>Skills</a>
   {!home && <a class="link" href="#experience">Experience</a>}
   <a class="link" href={`${home}#contact`}>Contact</a>
 </nav>

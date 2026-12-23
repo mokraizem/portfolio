@@ -1,0 +1,119 @@
+---
+import Still from './Still.astro';
+
+// From mokraizem-portofolio.netlify.app. A bar marks where a name breaks on its piece.
+const hung = [
+  { name: 'Java', level: '90%', weight: 90 },
+  { name: 'Laravel', level: '85%', weight: 85 },
+  { name: 'PHP', level: '85%', weight: 85 },
+  { name: 'RESTful|APIs', level: '85%', weight: 85 },
+  { name: 'MySQL|& SQL', level: '80%', weight: 80 },
+  { name: 'JavaScript', level: '75%', weight: 75 },
+  { name: 'Node.js', level: '70%', weight: 70 },
+  { name: 'React /|Next.js', level: '68%', weight: 68 },
+  { name: 'Python', level: '65%', weight: 65 },
+  { name: 'C#', level: '62%', weight: 62 },
+  { name: 'Vue', level: '60%', weight: 60 },
+  { name: 'Git &|GitHub', level: '80%', weight: 80 },
+  { name: 'Arabic', level: 'Native', weight: 100 },
+  { name: 'English', level: 'Fluent', weight: 90 },
+];
+const courses = [
+  { when: '2019 to 2020', name: 'Java course', about: 0 },
+  { when: '2021 to 2022', name: 'Laravel course', about: 1 },
+  { when: '2022 to 2023', name: 'Backend development course', about: 3 },
+];
+const groups = {
+  'Programming languages': 'Java (advanced), PHP, JavaScript, C#, Python, Node.js, Next.js, Vue, React',
+  'Backend development':
+    'Laravel, PHP backend development, RESTful API development, API design, versioning and documentation, authentication and authorization, CRUD operations, server-side validation, application logic, software architecture and system design, design patterns and SOLID principles, microservices and service-oriented design, caching strategies (Redis), queues and background jobs, automated testing (PHPUnit, TDD), application security (OWASP), performance optimization and query tuning, CI/CD and deployment pipelines, code review and technical mentoring',
+  'Frontend development': 'HTML5, CSS3, JavaScript, responsive web development',
+  Databases: 'MySQL, relational database design, database relationships, SQL queries',
+  'Development tools': 'Git, GitHub, Visual Studio Code, Docker',
+  'AI-assisted development': 'ChatGPT, Claude, AI-assisted debugging, code optimization, technical documentation',
+  'Additional skills':
+    'Microsoft Office (excellent), Microsoft Excel (intermediate), computer hardware troubleshooting, analytical thinking, problem-solving, independent learning, attention to detail, teamwork and communication',
+};
+---
+
+<section id="skills" class="bg-pink pt-[clamp(112px,11.25vw,144px)] pb-[clamp(112px,11.25vw,144px)]">
+  <div class="grid items-end gap-x-16 gap-y-6 px-gutter min-[800px]:grid-cols-[6fr_5fr]">
+    <h2 class="title text-[clamp(36px,6vw,76px)]">Take one skill away and the rest tips over</h2>
+    <p>
+      The better I know something, the heavier it hangs. The percentages are my own estimate. Pull a piece off, or press
+      its name below.
+    </p>
+  </div>
+  <div class="relative mx-auto h-[208vw] max-w-[1440px] min-[641px]:h-[clamp(420px,57vw,820px)]" data-scene="balance" data-skills={JSON.stringify(hung)}>
+    <Still name="balance" alt="A hanging mobile. Each piece carries a skill, and the heavier ones are the ones I know best." class="h-full" />
+  </div>
+  <div class="px-gutter pt-6">
+    <ul class="flex flex-wrap gap-x-7">
+      {
+        hung.map(({ name, level }, i) => (
+          <li>
+            <button class="link gap-2" type="button" aria-pressed="false" data-piece={i}>
+              {name.replace('|', ' ')} <span class="font-normal">{level}</span>
+            </button>
+          </li>
+        ))
+      }
+      <li hidden data-back><button class="button bg-deep text-paper" type="button" data-action="hangAll">Hang everything back</button></li>
+    </ul>
+    <h3 class="title pt-16 pb-6 text-[clamp(30px,4vw,52px)]">Courses I took</h3>
+    <div class="grid gap-x-8 gap-y-6 min-[800px]:grid-cols-3">
+      {
+        courses.map(({ when, name, about }) => (
+          <button class="group border-deep grid content-start border-t-4 pt-4 text-left" type="button" data-tug={about}>
+            {when}
+            <strong class="block text-[clamp(24px,2.3vw,30px)] leading-tight font-extrabold underline-offset-4 group-hover:underline">
+              {name}
+            </strong>
+            Vision+ Academy
+          </button>
+        ))
+      }
+    </div>
+    <h3 class="title pt-20 pb-8 text-[clamp(30px,4vw,52px)]">The full list</h3>
+    <dl class="grid gap-x-16 gap-y-1 min-[800px]:grid-cols-[3fr_8fr] min-[800px]:gap-y-6">
+      {
+        Object.entries(groups).map(([title, items]) => (
+          <>
+            <dt class="text-[21px] font-extrabold">{title}</dt>
+            <dd class="mb-6 max-w-[760px] first-letter:uppercase min-[800px]:mb-0">{items}</dd>
+          </>
+        ))
+      }
+    </dl>
+  </div>
+</section>
+
+<style>
+  [aria-pressed='true'] {
+    text-decoration-line: line-through;
+  }
+</style>
+
+<script>
+  import { mount } from '../scripts/mount';
+  import { still } from '../scripts/motion-setting';
+
+  const host = document.querySelector<HTMLElement>('[data-scene="balance"]')!;
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-piece]');
+  const back = document.querySelector<HTMLElement>('[data-back]')!;
+  const use = mount('balance', async () =>
+    (await import('../three/balance')).createBalance(JSON.parse(host.dataset.skills!), (piece, hangs) => {
+      buttons[piece].setAttribute('aria-pressed', String(!hangs));
+      back.hidden = !document.querySelector('[data-piece][aria-pressed="true"]');
+    }),
+  );
+  buttons.forEach((button, piece) =>
+    button.addEventListener('click', () => use((balance) => balance.toggle(piece)).catch(console.warn)),
+  );
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-tug]')) {
+    button.addEventListener('click', () => {
+      host.scrollIntoView({ block: 'center', behavior: still ? 'auto' : 'smooth' });
+      use((balance) => balance.tug(Number(button.dataset.tug))).catch(console.warn);
+    });
+  }
+</script>
