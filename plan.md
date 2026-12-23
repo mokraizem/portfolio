@@ -1,6 +1,6 @@
 # Portfolio: plan
 
-Last updated: 2026-12-22
+Last updated: 2026-12-23
 Status: **planning**. The stack is chosen. No site code until the open questions and the design direction are settled.
 
 ## 1. Working rules
@@ -9,6 +9,8 @@ Status: **planning**. The stack is chosen. No site code until the open questions
 - The front-end is planned and the tech stack is chosen before anything is built.
 - This file is the single record. Every decision, change and finished step is written here.
 - No AI slop: every page and section is checked against the "No AI slop" list in section 4 before it is called done.
+- Docker only: installing packages, the dev server, builds and checks all run in containers. Nothing is installed directly on the PC. Details are in section 3.
+- Every section responds to the mouse, as listed under "Mouse interactions" in section 4.
 - Work goes one step at a time. Each step ends with something to look at and one commit.
 
 ## 2. Open questions (Mohammed)
@@ -21,6 +23,7 @@ Status: **planning**. The stack is chosen. No site code until the open questions
 | 4 | Which sites do you like the look of? (1 to 3 links) | |
 | 5 | Which languages: English only, or a second one? Is any of them right-to-left? | |
 | 6 | Do you have a domain, a CV file and a photo you want used? | |
+| 7 | Does "Docker only" also cover the live site? Needed by step 9. | |
 
 ## 3. Tech stack
 
@@ -36,17 +39,36 @@ Status: **planning**. The stack is chosen. No site code until the open questions
 
 | Part | Choice | Note |
 |------|--------|------|
-| Framework | Astro 7 | Latest is 7.5.3. Needs Node.js 22.23.4 or newer. |
+| Framework | Astro 7 | Latest is 7.5.3. Needs Node.js 22.23.4 or newer, which the container provides. |
 | Styling | Tailwind CSS 4 | Colours, type and spacing defined once as tokens. |
 | Language | TypeScript 6 | Not 7 yet: Astro's type checker (`@astrojs/check` 0.9.12) accepts only 5 or 6. |
 | Project content | Markdown files in Astro content collections | Adding a project means adding one file. |
 | Animation | Lenis, Three.js, GSAP, Anime.js and Motion | All five are Mohammed's choice. Each has one job, see the motion plan in section 4. |
 | Contact | Email link and social links | A form is a later addition, since it needs a service behind it. |
-| Hosting | Vercel, deployed from GitHub on each push | See the note on the free plan below. |
+| Environment | Docker, with Node.js 26 (`node:26-slim`) | Node.js 26 is the current long-term support version. |
+| Hosting | Vercel, deployed from GitHub on each push | Open: see question 7 and the note on the free plan below. |
 
 Versions were checked on the npm registry on 2026-12-22.
 
 Vercel's free Hobby plan is for [personal or non-commercial use](https://vercel.com/legal/terms) only. If the site will sell freelance services, check this before launch or use another host. Astro's output is static files, so moving is easy.
+
+### Docker setup
+
+**Project rule (Mohammed, 2026-12-23): Docker is the only environment for this project.** Docker Desktop is already installed on the PC. Git is the one tool that still runs directly on Windows, because Mohammed runs it.
+
+| Task | How it runs |
+|------|-------------|
+| Dev server | `docker compose up --watch`, then open `http://localhost:4321` |
+| Adding or updating a package | A one-off container that writes `package.json` and the lock file back to the folder |
+| Build and preview | A second container that builds the site and serves the finished files, like the real site |
+| Type, speed and accessibility checks | Containers too, including the browser they need |
+
+- Files are copied into the container by [Compose Watch](https://docs.docker.com/compose/how-tos/file-watch/), not shared directly. The project sits on the Windows desktop, and Docker says Linux containers [do not receive file change events](https://docs.docker.com/desktop/features/wsl/best-practices/) from Windows folders, so live reload would miss edits.
+- `node_modules` stays inside the container. This is faster, and Windows and Linux versions of a package never get mixed.
+- Because of that, a code editor on Windows may mark imports as missing. Opening the project in the container from the editor fixes it.
+- Files to create in step 3: `Dockerfile`, `compose.yaml` and `.dockerignore`.
+
+**Question 7, the live site:** Vercel normally builds the site itself, without our Docker image. Recommended: keep that, since the result is plain files served quickly and Docker covers all work on the PC. The alternative is [running our image on Vercel](https://vercel.com/blog/dockerfile-on-vercel), which keeps Docker everywhere but runs a server and uses metered computing time.
 
 ## 4. Front-end plan (draft)
 
@@ -171,11 +193,11 @@ Sources: [Layout](https://developer.apple.com/design/human-interface-guidelines/
 | [Motion](https://motion.dev/) | 15.0.3 | Hover and press feedback on buttons and links | 6.6 KB |
 | [Lenis](https://lenis.dev/) | 1.3.32 | Smooth mouse-wheel scrolling | 6.2 KB |
 | [GSAP](https://gsap.com/) with ScrollTrigger | 3.15.1 | Animation tied to scroll position | 40.9 KB |
-| [Anime.js](https://animejs.com/) | 5.1.0 | Drawing SVG lines | 16.2 KB |
+| [Anime.js](https://animejs.com/) | 5.1.0 | Drawing SVG lines, and dragging parts of those drawings | 23.3 KB |
 | [Three.js](https://threejs.org/) | r188 | One 3D scene in the intro | 112.4 KB |
-| **All five** | | | **182.3 KB** |
+| **All five** | | | **189.4 KB** |
 
-Sizes are ours: a small test file per library, using only the parts listed, minified and Brotli-compressed on 2026-12-22. The real scenes and our own code will add some more.
+Sizes are ours: a small test file per library, using only the parts listed, minified and Brotli-compressed on 2026-12-22 and 2026-12-23. The real scenes and our own code will add some more.
 
 #### Where each one goes
 
@@ -183,15 +205,41 @@ Sizes are ours: a small test file per library, using only the parts listed, mini
 |---------|---------|--------------|----------------------|-----------|
 | Whole page | Lenis | The mouse wheel scrolls smoothly. Touch stays native. | Keeps the scroll-driven parts below from jumping with each wheel step | After the page has loaded, on devices with a mouse |
 | Header, buttons, links | Motion | Short press and hover response | Confirms that something can be clicked or was clicked | With the page |
-| Intro | Three.js | Mohammed's real project screens arranged in 3D, turning gently with the pointer. No abstract shapes. | Shows real work before any scrolling. A still image of it is there from the start. | After the page has loaded and is idle, on wide screens only |
+| Intro | Three.js | Mohammed's real project screens arranged in 3D, turned by dragging. No abstract shapes. | Shows real work before any scrolling. A still image of it is there from the start. | After the page has loaded and is idle, on wide screens only |
 | Selected work | GSAP | The screenshot stays in view and changes as each project's text scrolls past | Keeps each picture next to the words about it | With Lenis on devices with a mouse, just before the section on phones |
 | About | Anime.js | One line drawing of how Mohammed's tools connect in a real project draws itself once | The drawing order explains the order of the work | Just before the section is reached |
-| Experience | None | Stays still | People scan dates here, and movement gets in the way | Never |
+| Experience | Motion | The list itself stays still. Roles respond to hover and click only. | People scan dates here, and movement gets in the way | With the page |
 | Contact | Motion | Button feedback only | Nothing competes with the email link | With the page |
 | Project pages | GSAP | One real screenshot zooms to the detail the text is describing | Points at the hardest decision in the project | Just before that image is reached |
 | 404 page | Anime.js | One small line drawing | Softens a dead end | With that page |
 
 The 3D scene, drawing and screenshots need Mohammed's real projects (question 3). None of them is built with stand-in content.
+
+#### Mouse interactions
+
+**Project rule (Mohammed, 2026-12-23): every section on the site can be interacted with using the mouse**, by clicking, hovering, double-clicking, dragging and so on. Each interaction suits what its section is for, so they are not all the same.
+
+| Section | Mouse interaction | What the visitor gets from it | Without a mouse |
+|---------|-------------------|-------------------------------|-----------------|
+| Header | Hover a link to preview the section's first line. Click to go there. | Knows what is there before jumping | Tap the link, or focus it with the keyboard |
+| Intro | Drag to turn the 3D project screens. Click one to open that project. | Browses real work straight away | Still image, with normal project links under it |
+| Selected work | Double-click a screenshot to see it full size. Click the title to open the project. | A close look without leaving the page | "View full size" button |
+| About | Drag the tools in the drawing, and the lines follow. Hover a tool to highlight the projects that used it. | Sees which tool was used where | Tap or focus a tool. A plain list holds the same facts. |
+| Experience | Hover a role to highlight its projects. Click it to open the details. | Dates stay easy to scan, with detail on request | Tap, or press Enter |
+| Contact | Click the email address to copy it. A separate button opens the mail app. | The address, without retyping it | Same buttons |
+| Footer | Click to switch between light and dark | Picks the look they prefer | Same button |
+| Project pages | Click a marked point on the screenshot to zoom in and read about that decision | Explores the work at their own pace | Tap, or Tab and Enter |
+| 404 page | Drag the loose end of a broken line back into place to go home | A small game out of a dead end | "Go to the home page" link |
+
+Rules for all of them:
+
+- Everything done by dragging or double-clicking can also be done with a single click, a tap or the keyboard. For dragging this is also an [accessibility requirement (WCAG 2.5.7)](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html).
+- Hover adds something extra. It never holds information that is found nowhere else.
+- Each one shows that it is there, with a visible button, a cursor change or a short hint. No custom cursor.
+- Dragging never blocks scrolling on a touch screen.
+- Double-click is used once only, on screenshots, where a single click does nothing. Elsewhere it would clash with click.
+- Anime.js handles dragging in About and on the 404 page. The intro's dragging is a few lines of our own inside the 3D scene. No new library is added.
+- The footer switch depends on having a dark mode, which is settled with the design direction.
 
 #### How conflicts are avoided
 
@@ -206,22 +254,22 @@ The 3D scene, drawing and screenshots need Mohammed's real projects (question 3)
 
 - The intro text and first image are plain HTML. They are never hidden while waiting for a script.
 - Only Motion's 6.6 KB loads with the page. The rest loads later, by section.
-- Phones never download Lenis or Three.js. Their full total is 63.7 KB.
+- Phones never download Lenis or Three.js. Their full total is 70.8 KB.
 - Only `transform` and `opacity` are animated, plus the line drawing in SVG.
 - The 3D scene stops drawing when it is off screen or the tab is hidden. Resolution is capped at 1.5 times, and it uses one flat panel per screenshot, with no shadows or effects.
 - The still image stays in place until the 3D scene is ready. It stays if WebGL is missing or the scene fails.
 
 #### How it fits Apple's guidance
 
-- Apple says to [add motion purposefully](https://developer.apple.com/design/human-interface-guidelines/motion) and not for its own sake. So each section has at most one main effect, each with its own reason, and Experience has none.
+- Apple says to [add motion purposefully](https://developer.apple.com/design/human-interface-guidelines/motion) and not for its own sake. So each section has at most one main effect, each with its own reason, and Experience moves only when used.
 - Feedback is short: 150 to 250 ms (ours). Nothing blocks reading or clicking, and no section uses a fade-and-slide entrance.
 - Card rules still hold: no shadow or border appears on hover.
-- Visitors who prefer reduced motion get the finished page with no movement. Only Motion is downloaded, and it is switched off. GSAP, Anime.js and Motion's plain JavaScript version do not do this by themselves, so our code checks the setting.
+- Visitors who prefer reduced motion get the finished page with no movement. Only Motion is downloaded, and it is switched off. Every interaction still works through its click or button version. GSAP, Anime.js and Motion's plain JavaScript version do not do this by themselves, so our code checks the setting.
 
 #### Honest cost
 
 - One library, GSAP or Motion, could do nearly everything here except the 3D. Using three of them costs roughly 20 to 60 KB extra and three sets of code to maintain.
-- Three.js is over 60% of the total. It is the first thing to simplify if the site feels slow.
+- Three.js is about 60% of the total. It is the first thing to simplify if the site feels slow.
 - Smooth scrolling is a matter of taste, and some visitors dislike it. Lenis is easy to switch off.
 - The Lighthouse target of 95 is a goal, not a promise. It is measured after each library is added, and any library that breaks it is fixed before the next goes in.
 - GSAP is free, including for commercial sites, under [its own licence](https://gsap.com/standard-license) rather than an open-source one. The other four are MIT.
@@ -241,15 +289,18 @@ The 3D scene, drawing and screenshots need Mohammed's real projects (question 3)
 - [ ] 1b. Answer the open questions
 - [x] 1c. Set the card, spacing and border rules from Apple's design system
 - [x] 1d. Plan where each animation library is used
+- [x] 1e. Choose a mouse interaction for every section
+- [x] 1f. Plan the Docker setup
 - [ ] 2. Agree the design direction and page layout
-- [ ] 3. Set up the project, with a `.gitignore` and README
+- [ ] 3. Set up the project in Docker: container files, Astro, `.gitignore` and README
 - [ ] 4. Design tokens, base layout, header and footer
 - [ ] 5. Home page sections, without animation
-- [ ] 5b. Add motion one library at a time: Motion, GSAP with Lenis, Anime.js, Three.js. Measure speed after each.
+- [ ] 5a. Click, tap and keyboard version of every interaction
+- [ ] 5b. Add motion one library at a time: Motion, GSAP with Lenis, Anime.js, Three.js. Dragging arrives with Anime.js and Three.js. Measure speed after each.
 - [ ] 6. Project pages and real content
-- [ ] 7. Responsive, accessibility, speed and "No AI slop" checks
+- [ ] 7. Responsive, accessibility, speed and "No AI slop" checks, and every interaction tried with mouse, touch and keyboard
 - [ ] 8. Search and share details, 404 page
-- [ ] 9. Deploy and connect the domain
+- [ ] 9. Answer question 7, deploy and connect the domain
 - [ ] 10. Final check on a real phone and computer
 
 ## 6. Decision log
@@ -262,3 +313,5 @@ The 3D scene, drawing and screenshots need Mohammed's real projects (question 3)
 | 2026-12-22 | Cards, spacing and borders follow Apple's latest design system. Values are in section 4. |
 | 2026-12-22 | Use Anime.js, Motion, GSAP, Lenis and Three.js, one job each. Replaces the CSS-first approach. |
 | 2026-12-22 | No AI slop, checked for every section before it is done. |
+| 2026-12-23 | Every section responds to the mouse. Experience is no longer fully still. |
+| 2026-12-23 | Docker is the only environment for the project. |
