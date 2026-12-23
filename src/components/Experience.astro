@@ -1,0 +1,102 @@
+---
+import Still from './Still.astro';
+
+const roles = [
+  {
+    name: 'Backend Developer',
+    when: 'SmartEletech, 2023 to 2024',
+    title: 'Backend Developer at SmartEletech',
+    text: 'I built REST APIs with login, permissions and input checks, and designed the MySQL databases behind them. The server code was PHP, Laravel and Java.',
+    dot: 'bg-red',
+  },
+  {
+    name: 'Information Technology degree',
+    when: 'Gaza, 2020 to 2024',
+    title: 'Bachelor’s degree in Information Technology',
+    text: 'Studied in Gaza, 2020 to 2024.',
+    dot: 'bg-plum',
+  },
+  {
+    name: 'Abraham Lincoln Scholarship',
+    when: 'Amideast, 2018 to 2019',
+    title: 'Abraham Lincoln Scholarship',
+    text: 'An English language program run by Amideast. Final result: Excellent.',
+    dot: 'bg-peach',
+  },
+  {
+    name: 'Access Scholarship',
+    when: 'Amideast, 2017 to 2019',
+    title: 'Access Scholarship',
+    text: 'An English language program run by Amideast. Final result: Excellent.',
+    dot: 'bg-pink',
+  },
+];
+---
+
+<section id="experience" class="bg-paper py-[clamp(112px,11.25vw,144px)]">
+  <h2 class="title px-gutter text-[clamp(36px,6vw,76px)]">The longer the spool, the longer I stayed</h2>
+  <div class="relative h-[clamp(260px,47vw,600px)]" data-scene="spools">
+    <Still
+      name="spools"
+      alt="Four spools of thread above the years 2017 to 2024. The longest is the degree, from 2020 to 2024."
+      class="h-full"
+    />
+  </div>
+  <div class="grid grid-cols-[repeat(auto-fit,minmax(min(230px,100%),1fr))] gap-x-5 gap-y-6 px-gutter pt-6">
+    {
+      roles.map(({ name, when, dot }, i) => (
+        <button
+          type="button"
+          class="grid min-h-11 grid-cols-[24px_minmax(0,1fr)] gap-3 text-left"
+          aria-pressed={i === 0 ? 'true' : 'false'}
+          data-role={i}
+        >
+          <span class:list={['mt-0.5 size-6 rounded-full', dot]} aria-hidden="true" />
+          <span>
+            <strong class="block font-extrabold underline-offset-4">{name}</strong>
+            {when}
+          </span>
+        </button>
+      ))
+    }
+  </div>
+  <div class="px-gutter pt-8">
+    <div class="bg-deep text-paper rounded-[28px] p-[clamp(24px,2.5vw,32px)]" aria-live="polite">
+      {
+        roles.map(({ title, text }, i) => (
+          <div hidden={i !== 0} data-detail={i}>
+            <h3 class="text-[21px] font-extrabold">{title}</h3>
+            <p>{text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  [aria-pressed='true'] strong {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+  }
+</style>
+
+<script>
+  import { mount } from '../scripts/mount';
+
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-role]');
+  const details = document.querySelectorAll<HTMLElement>('[data-detail]');
+  const use = mount('spools', async () => {
+    const spools = await (await import('../three/spools')).createSpools((role) => buttons[role].click());
+    const { onScroll } = await import('../scripts/scroll');
+    onScroll('spools', 'top 90%', 'center 55%', spools.wind);
+    return spools;
+  });
+  buttons.forEach((button, chosen) =>
+    button.addEventListener('click', () => {
+      buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === chosen)));
+      details.forEach((d, i) => (d.hidden = i !== chosen));
+      use((spools) => spools.choose(chosen)).catch(console.warn);
+    }),
+  );
+</script>

@@ -1,0 +1,50 @@
+---
+// Ask one school's server for another school's members. The building above answers too.
+const schools = ['Peach', 'Pink', 'Red', 'Dark'];
+const groups = [
+  { name: 'from', title: 'You are the administrator of' },
+  { name: 'to', title: 'You ask for the members of' },
+];
+---
+
+<form class="grid gap-x-16 gap-y-8 min-[900px]:grid-cols-[7fr_5fr]" data-ask>
+  <div class="flex flex-col gap-6">
+    <h2 class="title text-[clamp(30px,4vw,52px)]">Try to look inside another school</h2>
+    {
+      groups.map(({ name, title }) => (
+        <fieldset>
+          <legend class="mb-3 font-semibold">{title}</legend>
+          <div class="flex flex-wrap gap-3">
+            {schools.map((school, i) => (
+              <label class="button bg-deep has-checked:bg-peach has-checked:text-deep cursor-pointer has-focus-visible:outline-2 has-focus-visible:outline-offset-2">
+                <input class="sr-only" type="radio" name={name} value={i} checked={i === 0} />
+                {school} school
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      ))
+    }
+  </div>
+  <p class="bg-deep self-end rounded-[28px] p-[clamp(24px,2.5vw,32px)]" aria-live="polite">
+    <strong class="name block pb-3 text-[clamp(56px,7vw,96px)]" data-status>200</strong>
+    <span data-reason>Your own school. The server sends the list.</span>
+  </p>
+</form>
+
+<script>
+  import { house } from '../../scripts/work';
+
+  const form = document.querySelector<HTMLFormElement>('[data-ask]')!;
+  const status = form.querySelector('[data-status]')!;
+  const reason = form.querySelector('[data-reason]')!;
+  form.addEventListener('change', () => {
+    const asked = new FormData(form);
+    const own = asked.get('from') === asked.get('to');
+    status.textContent = own ? '200' : '404';
+    reason.textContent = own
+      ? 'Your own school. The server sends the list.'
+      : 'Not found. A school that does not exist gives exactly the same answer.';
+    if (house) house(({ answer }) => answer(own ? Number(asked.get('to')) : undefined)).catch(console.warn);
+  });
+</script>

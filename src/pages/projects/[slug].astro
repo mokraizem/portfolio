@@ -1,0 +1,115 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Links from '../../components/Links.astro';
+import Nav from '../../components/Nav.astro';
+import ProjectScene from '../../components/ProjectScene.astro';
+import EduSphere from '../../components/demos/EduSphere.astro';
+import HealthCareApp from '../../components/demos/HealthCareApp.astro';
+import Stallway from '../../components/demos/Stallway.astro';
+import Taybat from '../../components/demos/Taybat.astro';
+
+export async function getStaticPaths() {
+  const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+  return projects.map((project, i) => ({
+    params: { slug: project.id },
+    props: { project, next: projects[(i + 1) % projects.length] },
+  }));
+}
+
+// Each project keeps the colour it has on the home page.
+const looks = {
+  house: { field: 'bg-plum text-paper', button: 'bg-peach text-deep', Demo: EduSphere },
+  market: { field: 'bg-pink', button: 'bg-deep text-paper', Demo: Stallway },
+  pulse: { field: 'bg-red text-paper', button: 'bg-paper text-deep', Demo: HealthCareApp },
+  bowl: { field: 'bg-peach', button: 'bg-deep text-paper', Demo: Taybat },
+};
+
+const { project, next } = Astro.props;
+const { name, caption, stack, scene, mine } = project.data;
+const { field, button, Demo } = looks[scene];
+const { Content } = await render(project);
+const street = scene === 'market';
+---
+
+<Base title={`${name}, a project by Mohammed Kraizem`} description={caption}>
+  <header class={field}>
+    <Nav home="/" />
+    <div class:list={['grid items-center pt-10', !street && 'min-[900px]:grid-cols-[5fr_7fr]']}>
+      <div class:list={['flex flex-col gap-5 px-gutter', !street && 'min-[900px]:pr-6']}>
+        <h1 class:list={['name', street ? 'text-[clamp(56px,11.4vw,146px)]' : 'text-[clamp(44px,6.2vw,84px)]']}>{name}</h1>
+        <p class="max-w-[640px] text-[21px] leading-[1.45]">{caption}</p>
+        <p>{new Intl.ListFormat('en-GB').format(stack)}</p>
+        <Links project={project} button={button} />
+      </div>
+      <ProjectScene
+        project={project.data}
+        class={street ? 'h-[clamp(360px,38vw,500px)]' : 'h-[clamp(320px,46vw,600px)]'}
+        eager
+      />
+    </div>
+    <div class="px-gutter pt-10 pb-[clamp(72px,7vw,96px)]"><Demo /></div>
+  </header>
+  <main class="story px-gutter py-[clamp(72px,8vw,112px)]">
+    {
+      mine ? (
+        <>
+          <h2>My part</h2>
+          <p>{mine}</p>
+        </>
+      ) : (
+        import.meta.env.DEV && (
+          <>
+            <h2>My part</h2>
+            <p>[Waiting for Mohammed: what you did and decided here. Visitors do not see this note.]</p>
+          </>
+        )
+      )
+    }
+    <Content />
+  </main>
+  <a class:list={['group block px-gutter py-[clamp(72px,8vw,112px)]', looks[next.data.scene].field]} href={`/projects/${next.id}`}>
+    Next project
+    <strong class="name block pt-3 text-[clamp(48px,9vw,120px)] underline-offset-8 group-hover:underline">
+      {next.data.name}
+    </strong>
+  </a>
+</Base>
+
+<style>
+  .story :global(h2) {
+    font-size: clamp(27px, 3vw, 40px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+  .story :global(p) {
+    max-width: 640px;
+    font-size: 19px;
+  }
+  .story :global(* + p) {
+    margin-top: 16px;
+  }
+  .story :global(* + h2) {
+    margin-top: 64px;
+  }
+  @media (min-width: 900px) {
+    .story {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      column-gap: 64px;
+    }
+    .story :global(h2) {
+      grid-column: 1;
+    }
+    .story :global(p) {
+      grid-column: 2;
+    }
+    .story :global(h2 + p) {
+      margin-top: 0;
+    }
+    .story :global(* + h2 + p) {
+      margin-top: 64px;
+    }
+  }
+</style>

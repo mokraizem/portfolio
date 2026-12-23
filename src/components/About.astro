@@ -1,0 +1,108 @@
+---
+import Still from './Still.astro';
+
+// Where each name sits on the picture, in percent: phone first, then desktop.
+const stops = [
+  { name: 'React', job: 'What people see', at: [30.8, 26.9, 7.7, 64.4] },
+  { name: 'Nginx', job: 'Sends each request on', at: [71.4, 37.3, 31.5, 55.6] },
+  { name: 'NestJS', job: 'Checks who is asking', at: [33.4, 51, 52.6, 66.3] },
+  { name: 'PostgreSQL', job: 'Keeps the records', at: [76.2, 72.2, 86, 9.2] },
+  { name: 'Redis', job: 'Sessions and queued jobs', at: [27.6, 86.5, 85.5, 81.6] },
+];
+---
+
+<section id="about" class="bg-deep text-paper pt-[clamp(112px,11.25vw,144px)] pb-10">
+  <div class="grid gap-x-16 gap-y-6 px-gutter min-[800px]:grid-cols-[6fr_5fr]">
+    <h2 class="title text-[clamp(36px,6vw,76px)]">Follow one click all the way to the database</h2>
+    <div class="flex flex-col gap-4">
+      <p>
+        I studied Information Technology in Gaza, and started with PHP, Laravel and MySQL. My newer projects use
+        NestJS, PostgreSQL and React.
+      </p>
+      <p>This is the real path of a request through EduSphere.</p>
+    </div>
+  </div>
+  <div class="relative mx-auto max-w-[1440px]" data-scene="path">
+    <Still name="path" alt="A thread joining a browser window, a gate, a set of cogs, a database and a queue." />
+    <p id="path-keys" class="sr-only">Move it with the arrow keys.</p>
+    <ol>
+      {
+        stops.map(({ name, job, at }, i) => (
+          <li style={`--x:${at[0]}%;--y:${at[1]}%;--wide-x:${at[2]}%;--wide-y:${at[3]}%`}>
+            <button type="button" data-part={i} aria-describedby="path-keys">
+              <strong>{name}</strong>
+              {job}
+            </button>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<script>
+  import { mount } from '../scripts/mount';
+
+  const steps: Record<string, [number, number]> = {
+    ArrowLeft: [-0.4, 0],
+    ArrowRight: [0.4, 0],
+    ArrowUp: [0, -0.4],
+    ArrowDown: [0, 0.4],
+  };
+  const parts = document.querySelectorAll<HTMLButtonElement>('[data-part]');
+  const use = mount('path', async () => {
+    const path = await (await import('../three/path')).createPath((part, left, top) => {
+      const { style } = parts[part].parentElement!;
+      for (const name of ['--x', '--wide-x']) style.setProperty(name, `${left}%`);
+      for (const name of ['--y', '--wide-y']) style.setProperty(name, `${top}%`);
+    });
+    const { onScroll } = await import('../scripts/scroll');
+    onScroll('path', 'top 75%', 'bottom 85%', path.scrollTo);
+    return path;
+  });
+  parts.forEach((button, part) =>
+    button.addEventListener('keydown', (event) => {
+      const step = steps[event.key];
+      if (!step) return;
+      event.preventDefault();
+      use((path) => path.nudge(part, ...step));
+    }),
+  );
+</script>
+
+<style>
+  li {
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+    left: var(--x);
+    top: var(--y);
+    translate: -50% 0;
+    padding: 4px 8px;
+    border-radius: 12px;
+    background: var(--color-deep);
+    width: max-content;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.3;
+  }
+  strong {
+    display: block;
+    font-size: 19px;
+    font-weight: 800;
+  }
+  @media (min-width: 641px) {
+    li {
+      left: var(--wide-x);
+      top: var(--wide-y);
+    }
+  }
+  @media (min-width: 641px) and (max-width: 900px) {
+    li {
+      font-size: 12px;
+    }
+    strong {
+      font-size: 15px;
+    }
+  }
+</style>

@@ -1,3 +1,5 @@
+name: portfolio
+
 services:
   dev:
     build:
@@ -5,23 +7,22 @@ services:
       target: dev
     ports:
       - "127.0.0.1:4321:4321"
-    develop:
-      watch:
-        - action: sync
-          path: ./src
-          target: /app/src
-          initial_sync: true
-        - action: sync
-          path: ./public
-          target: /app/public
-          initial_sync: true
-        - action: sync+restart
-          path: ./astro.config.mjs
-          target: /app/astro.config.mjs
-        - action: rebuild
-          path: ./package-lock.json
+    # Edits on the PC are read straight from these folders. Windows does not tell
+    # containers about changes, so astro.config.mjs checks for them on a timer.
+    environment:
+      WATCH_BY_POLLING: "1"
+    volumes:
+      - ./src:/app/src:ro
+      - ./public:/app/public:ro
+      - ./astro.config.mjs:/app/astro.config.mjs:ro
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:4321').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+      interval: 5s
+      timeout: 10s
+      start_period: 60s
+      start_interval: 1s
 
-  # The finished site: docker compose up --build preview
+  # The finished site
   preview:
     profiles: [preview]
     build:
@@ -30,13 +31,12 @@ services:
     ports:
       - "127.0.0.1:4322:4321"
 
-  # One-off npm commands that change package.json: docker compose run --rm npm install <name>
+  # One-off npm commands that change package.json and package-lock.json
   npm:
     profiles: [tools]
     image: node:26-slim
     working_dir: /app
     entrypoint: ["npm"]
-    command: ["install", "--package-lock-only"]
     volumes:
       - .:/app
       - /app/node_modules

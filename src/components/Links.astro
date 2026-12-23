@@ -1,0 +1,28 @@
+---
+// The buttons that move a project's 3D object, and the links to the project itself.
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  button: string;
+  /** On the home page, where the project's own page is one click away. */
+  more?: boolean;
+}
+const { project, button, more = false } = Astro.props;
+const { name, actions, live, code } = project.data;
+---
+
+<p class="flex flex-wrap gap-x-6 gap-y-3">
+  <span class="flex flex-wrap gap-3">
+    {
+      actions.map(({ label, call }) => (
+        <button class:list={['button', button]} type="button" data-action={call}>
+          {label}
+        </button>
+      ))
+    }
+  </span>
+  {more && <a class="link" href={`/projects/${project.id}`}>How {name} works</a>}
+  {live && <a class="link" href={live}>Visit the live site</a>}
+  {code && <a class="link" href={code}>Read the code</a>}
+</p>

@@ -59,12 +59,13 @@ Vercel's free Hobby plan is for [personal or non-commercial use](https://vercel.
 
 | Task | How it runs |
 |------|-------------|
-| Dev server | `docker compose up --watch`, then open `http://localhost:4321` |
-| Adding or updating a package | A one-off container that writes `package.json` and the lock file back to the folder |
-| Build and preview | A second container that builds the site and serves the finished files, like the real site |
+| Dev server | `dev up`, or `dev start` to run it in the background. Then open `http://localhost:4321` |
+| Adding a package | `dev add <name>`, which writes `package.json` and the lock file back to the folder |
+| Build and preview | `dev test` checks the types and builds. `dev preview` serves the finished files, like the real site |
 | Type, speed and accessibility checks | Containers too, including the browser they need |
 
-- Files are copied into the container by [Compose Watch](https://docs.docker.com/compose/how-tos/file-watch/), not shared directly. The project sits on the Windows desktop, and Docker says Linux containers [do not receive file change events](https://docs.docker.com/desktop/features/wsl/best-practices/) from Windows folders, so live reload would miss edits.
+- `dev.bat` holds every command (Mohammed's request, 2026-12-23). `down` keeps volumes; `clean` is the only command that deletes them.
+- The container reads `src` and `public` straight from the folder and checks them for edits about three times a second. Docker says Linux containers [do not receive file change events](https://docs.docker.com/desktop/features/wsl/best-practices/) from Windows folders. This replaces Compose Watch, which needs a terminal of its own, so `dev start` could not have run in the background.
 - `node_modules` stays inside the container. This is faster, and Windows and Linux versions of a package never get mixed.
 - Because of that, a code editor on Windows may mark imports as missing. Opening the project in the container from the editor fixes it.
 - Commands are in `README.md`. The images need about 1 GB of free disk space for the dev site, and up to 2 GB with the finished-site preview.
@@ -112,7 +113,16 @@ Chosen from Mohammed's public GitHub repositories, plus Stallway, which has a pu
 
 ### Project page
 
-Problem, your role, what you built, the hardest decision, the result, then links to the live site and code.
+Each page keeps the project's colour and 3D object from the home page, then has a small demo of its own, the text, and a link to the next project.
+
+| Page | Demo |
+|------|------|
+| EduSphere | Pick your school and the one you ask about. Your own gives 200 and its room comes forward. Another gives 404 and the front shuts. |
+| Stallway | Walk on, and each stall the basket passes becomes an order under one payment. |
+| HealthCareApp | Follow one appointment through its five steps. Each step sends a beat through the cross. |
+| Taybat | Switch the page's own texts between English and Arabic, and the layout turns around. |
+
+"My part" is a `mine:` line in each file in `src/content/projects`. While it is empty, `dev up` and `dev start` show a note in its place, and the finished site shows nothing.
 
 ### Design direction
 
@@ -298,13 +308,21 @@ Measured on the layout on 2026-12-23, per scene:
 | Experience | 193 | 91,500 | 1.04 ms |
 | Contact | 8 | 90 | under 0.01 ms |
 
-- Our own code is not the slow part. Drawing is, and that depends on the graphics chip. **No real phone or graphics chip has been tested yet**, so there is no frame rate to report. That is measured in step 5b.
+- Our own code is not the slow part. Drawing is, and that depends on the graphics chip. **No real phone or graphics chip has been tested yet**, so there is no frame rate to report. That is measured in step 10.
 - **Stallway and Experience:** too many separate objects. Repeated posts, stripes, goods and thread turns are drawn in groups instead.
 - **Experience and Taybat:** the most detailed shapes. The thread and fruit get about half the detail, then are compared with the approved look.
 - Only the scene on screen is drawn, one drawing surface is shared by all, resolution is capped at 1.5 times, and nothing is drawn in a hidden tab.
 - Text and a still picture of each object are in the page from the start. Three.js loads after that, and each scene is built just before it is reached.
-- Phones get the 3D too, since the approved phone layout has it. If a phone cannot keep about 30 frames a second, it keeps the still pictures.
+- Phones get the 3D too, since the approved phone layout has it. If a device is too slow, movement stops (see below).
 - Visitors who prefer reduced motion get still pictures, and the buttons show the end result without movement.
+
+**Built site, 2026-12-23, with all eight scenes.** Measured with Lighthouse's phone setting on a computer without a graphics chip:
+
+- Text appears after 0.8 s and the main picture after 1.2 s. Nothing jumps while loading. Accessibility, best practices and search all score 100.
+- The first view loads 399 KB. All scripts and styles together are 210 KB: Three.js 122, GSAP 40, Anime.js 13, Lenis 6, Motion 5, and 24 for our own code and styles. Each scene loads shortly before it is reached.
+- The performance score is 100 without the 3D (measured with the intro only) and 70 with it, because this computer has to draw 3D with its processor. That number says nothing about a real device, so the 3D still has to be tried on Mohammed's PC and phone.
+- If a device draws fewer than about 20 frames a second over the first 60, movement stops for that visit. The scenes then stand still and the buttons show the end result.
+- Parts that never move apart are joined into one object, and repeated ones are drawn as a group (Stallway, Experience, HealthCareApp).
 
 #### Honest cost
 
@@ -335,12 +353,14 @@ Measured on the layout on 2026-12-23, per scene:
 - [x] 2b-3. New intro: the machine under the button, with Pomegranate as the default colours
 - [x] 2c. Look approved, one palette, captions written, motion plan and mouse table updated, scenes measured
 - [x] 3. Set up the project in Docker: container files, Astro, `.gitignore` and README (built and run in Docker by Claude; still to be run on Mohammed's PC)
-- [ ] 4. Design tokens, base layout, header and footer
-- [ ] 5. Home page sections, without animation
-- [ ] 5a. Click, tap and keyboard version of every interaction
-- [ ] 5b. Add motion one library at a time: Motion, GSAP with Lenis, Anime.js, Three.js. Dragging arrives with Anime.js and Three.js. Measure speed after each.
-- [ ] 6. Project pages and real content
-- [ ] 7. Responsive, accessibility, speed and "No AI slop" checks, and every interaction tried with mouse, touch and keyboard
+- [x] 4. Design tokens, base layout, header and footer
+- [x] 5. Home page sections, without animation. Each has a still picture of its 3D object
+- [x] 5a. Click, tap and keyboard version of every interaction
+- [x] 5b-1. Intro in 3D (Three.js), its sequence (Anime.js), and button feedback (Motion)
+- [x] 5b. The other seven 3D objects with their buttons, dragging and arrow keys. GSAP moves Stallway, About and Experience with the scroll, and Lenis smooths the mouse wheel
+- [x] 6. Project pages, with text written from each project's code
+- [ ] 6b. "My part" on each project page, from Mohammed's answers, and screenshots
+- [ ] 7. A way to pause movement that runs by itself (WCAG 2.2.2), then responsive, accessibility, speed and "No AI slop" checks, and every interaction tried with mouse, touch and keyboard
 - [ ] 8. Search and share details, 404 page
 - [ ] 9. Answer question 7, deploy and connect the domain
 - [ ] 10. Final check on a real phone and computer
@@ -366,3 +386,4 @@ Measured on the layout on 2026-12-23, per scene:
 | 2026-12-23 | Mohammed chose the intro "machine under the button" and the second palette, Pomegranate, as the default. |
 | 2026-12-23 | Design and the four projects approved. Only the second palette stays, with no switcher. |
 | 2026-12-23 | Captions come from the repositories, at Mohammed's request. |
+| 2026-12-23 | `dev.bat` runs every Docker command. |

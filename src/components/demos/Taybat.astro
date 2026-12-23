@@ -1,0 +1,64 @@
+---
+// The texts are Taybat's own, in both languages.
+const texts = {
+  title: { en: 'A little more than a meal.', ar: 'أكثر بقليل من مجرد وجبة.' },
+  intro: {
+    en: 'Fresh ingredients. Honest flavours. Moments that stay with you.',
+    ar: 'مكونات طازجة، نكهات صادقة، ولحظات تبقى في الذاكرة.',
+  },
+};
+const dishes = [
+  { en: 'The classic burger', ar: 'برغر كلاسيك' },
+  { en: 'Margherita pizza', ar: 'بيتزا مارغريتا' },
+  { en: 'Midnight chocolate cake', ar: 'كيكة الشوكولاتة' },
+];
+---
+
+<div class="grid items-center gap-x-16 gap-y-8 min-[900px]:grid-cols-[4fr_7fr]">
+  <div class="flex flex-col items-start gap-5">
+    <h2 class="title text-[clamp(30px,4vw,52px)]">Turn the page around</h2>
+    <p>Not only the words change. Everything that sat on the left moves to the right.</p>
+    <button class="button bg-deep text-paper" type="button" data-language lang="ar">اقرأها بالعربية</button>
+  </div>
+  <div
+    class="bg-paper grid gap-6 rounded-[28px] p-[clamp(24px,4vw,48px)] sm:grid-cols-[3fr_2fr]"
+    lang="en"
+    dir="ltr"
+    data-sample
+    aria-live="polite"
+  >
+    <div>
+      <p class="title pb-4 text-[clamp(30px,3.6vw,48px)]" data-en={texts.title.en} data-ar={texts.title.ar}>{texts.title.en}</p>
+      <p data-en={texts.intro.en} data-ar={texts.intro.ar}>{texts.intro.en}</p>
+    </div>
+    <ul class="border-peach flex flex-col justify-center gap-3 border-s-4 ps-5 font-semibold">
+      {dishes.map(({ en, ar }) => <li data-en={en} data-ar={ar}>{en}</li>)}
+    </ul>
+  </div>
+</div>
+
+<style>
+  /* Arabic letters join, so they cannot be pulled together or stacked as tightly. */
+  [lang='ar'] .title {
+    letter-spacing: 0;
+    line-height: 1.35;
+  }
+</style>
+
+<script>
+  import { bowl } from '../../scripts/work';
+
+  const button = document.querySelector<HTMLButtonElement>('[data-language]')!;
+  const sample = document.querySelector<HTMLElement>('[data-sample]')!;
+  button.addEventListener('click', () => {
+    const arabic = sample.lang === 'en';
+    sample.lang = arabic ? 'ar' : 'en';
+    sample.dir = arabic ? 'rtl' : 'ltr';
+    sample.querySelectorAll<HTMLElement>('[data-ar]').forEach((text) => {
+      text.textContent = text.dataset[sample.lang]!;
+    });
+    button.textContent = arabic ? 'Read it in English' : 'اقرأها بالعربية';
+    button.lang = arabic ? 'en' : 'ar';
+    if (bowl) bowl(({ toss }) => toss()).catch(console.warn);
+  });
+</script>

@@ -1,0 +1,45 @@
+---
+import Still from './Still.astro';
+
+const email = 'kraizemmo@gmail.com';
+---
+
+<section id="contact" class="bg-red text-paper pt-[clamp(72px,8vw,104px)] pb-10">
+  <div class="flex flex-col-reverse min-[900px]:grid min-[900px]:grid-cols-[5fr_6fr] min-[900px]:items-center">
+    <h2 class="title pr-6 pl-gutter text-[clamp(36px,4.7vw,60px)]">
+      Hiring for a backend or <span class="whitespace-nowrap">full-stack</span> role? Write to me.
+    </h2>
+    <div class="relative h-[clamp(380px,44vw,560px)]" data-scene="letter">
+      <Still
+        name="letter"
+        alt="An open envelope with a letter that starts: Hi Mohammed, we have a backend role open on our team."
+        class="h-full"
+      />
+    </div>
+  </div>
+  <div class="px-gutter pt-6">
+    <p class="mb-8 text-[clamp(27px,7.3vw,94px)] leading-[1.05] font-extrabold tracking-[-0.045em]">{email}</p>
+    <div class="flex flex-wrap gap-x-6 gap-y-3">
+      <button class="button bg-peach text-deep" type="button" data-copy={email} aria-live="polite">Copy address</button>
+      <a class="link" href={`mailto:${email}`}>Open mail app</a>
+      <a class="link" href="https://github.com/mokraizem">GitHub</a>
+    </div>
+    <footer class="mt-22">Mohammed Kraizem</footer>
+  </div>
+</section>
+
+<script>
+  import { mount } from '../scripts/mount';
+
+  const use = mount('letter', async () => (await import('../three/letter')).createLetter());
+  const button = document.querySelector<HTMLButtonElement>('[data-copy]')!;
+  button.addEventListener('click', async () => {
+    use((letter) => letter.open()).catch(console.warn);
+    try {
+      await navigator.clipboard.writeText(button.dataset.copy!);
+      button.textContent = 'Copied';
+    } catch {
+      button.textContent = 'Select the address to copy it';
+    }
+  });
+</script>

@@ -1,0 +1,30 @@
+---
+// The still picture of a 3D object. It is there from the start, and it stays
+// when the 3D cannot run. `fill` pictures reach both edges of the screen.
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  name: string;
+  alt: string;
+  class?: string;
+  fill?: boolean;
+  eager?: boolean;
+}
+const { name, alt, class: className, fill = false, eager = false } = Astro.props;
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/stills/*/*.webp', { eager: true });
+const desktop = files[`../assets/stills/desktop/${name}.webp`].default;
+const phone = files[`../assets/stills/phone/${name}.webp`].default;
+---
+
+<picture>
+  <source media="(max-width: 640px)" srcset={phone.src} width={phone.width} height={phone.height} />
+  <img
+    src={desktop.src}
+    width={desktop.width}
+    height={desktop.height}
+    alt={alt}
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : 'auto'}
+    class:list={['w-full', fill ? 'object-cover' : 'object-contain', className]}
+  />
+</picture>

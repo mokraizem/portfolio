@@ -1,0 +1,20 @@
+---
+// A project's 3D object: the still picture first, the moving one once it has loaded.
+import type { CollectionEntry } from 'astro:content';
+import Still from './Still.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>['data'];
+  class: string;
+  eager?: boolean;
+}
+const { project, class: className, eager } = Astro.props;
+---
+
+<div class:list={['relative', className]} data-scene={project.scene}>
+  <Still name={project.scene} alt={project.sceneAlt} class="h-full" fill={project.scene === 'market'} eager={eager} />
+</div>
+
+<script>
+  import '../scripts/work';
+</script>

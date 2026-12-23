@@ -1,33 +1,21 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-
-const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+import Intro from '../components/Intro.astro';
+import Work from '../components/Work.astro';
+import About from '../components/About.astro';
+import Experience from '../components/Experience.astro';
+import Contact from '../components/Contact.astro';
 ---
 
 <Base
   title="Mohammed Kraizem, backend and full-stack web developer"
   description="Backend and full-stack web developer in Gaza, Palestine. Projects built with Laravel, NestJS, MySQL and PostgreSQL."
 >
+  <Intro />
   <main>
-    <header class="bg-pink px-6 py-20 md:px-22">
-      <h1 class="text-4xl font-extrabold tracking-tight md:text-6xl">
-        You press the button.<br />I build what happens next.
-      </h1>
-      <p class="mt-4 text-lg">
-        I’m Mohammed Kraizem, a backend and full-stack web developer in Gaza, Palestine.
-      </p>
-    </header>
-    <ul class="grid gap-14 px-6 py-20 md:px-22">
-      {
-        projects.map(({ data }) => (
-          <li class="max-w-2xl">
-            <h2 class="text-3xl font-extrabold tracking-tight">{data.name}</h2>
-            <p class="mt-2 text-lg">{data.caption}</p>
-            <p class="mt-2">{new Intl.ListFormat('en').format(data.stack)}</p>
-          </li>
-        ))
-      }
-    </ul>
+    <Work />
+    <About />
+    <Experience />
+    <Contact />
   </main>
 </Base>

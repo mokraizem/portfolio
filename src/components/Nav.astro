@@ -1,0 +1,15 @@
+---
+interface Props {
+  /** Set on every page but the home page. It leaves one link out, so the row fits a phone. */
+  home?: string;
+}
+const { home = '' } = Astro.props;
+---
+
+<nav aria-label="Main" class="flex flex-wrap gap-x-[18px] px-gutter pt-5 sm:gap-x-6">
+  {home && <a class="link" href={home}>Home</a>}
+  <a class="link" href={`${home}#work`}>Work</a>
+  <a class="link" href={`${home}#about`}>About</a>
+  {!home && <a class="link" href="#experience">Experience</a>}
+  <a class="link" href={`${home}#contact`}>Contact</a>
+</nav>

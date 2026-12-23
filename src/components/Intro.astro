@@ -1,0 +1,33 @@
+---
+import Nav from './Nav.astro';
+import Still from './Still.astro';
+---
+
+<header class="bg-pink">
+  <Nav />
+  <div class="grid">
+    <div
+      class="pointer-events-none relative z-1 flex flex-col items-start gap-4 px-gutter pt-9 -mb-[clamp(0px,27.5vw-107px,245px)]"
+    >
+      <h1 class="title max-w-[800px] text-[clamp(38px,4.5vw,60px)]">
+        You press the button.<br />I build what happens next.
+      </h1>
+      <p class="max-w-[440px] text-lg">
+        I’m Mohammed Kraizem, a backend and full-stack web developer in Gaza, Palestine.
+      </p>
+      <button class="button bg-deep text-paper pointer-events-auto" type="button" data-action="press">Press the button</button>
+      <p class="sr-only" aria-live="polite" data-answer></p>
+    </div>
+    <div class="relative h-[clamp(510px,62vw,800px)]" data-scene="machine">
+      <Still
+        name="machine"
+        alt="A big button above the ground. Under it, a machine with a gate, cogs and drawers leads back up to a screen."
+        class="h-full"
+        fill
+        eager
+      />
+    </div>
+  </div>
+</header>
+
+<script src="../scripts/intro.ts"></script>

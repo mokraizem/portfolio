@@ -19,5 +19,9 @@ const { title, description } = Astro.props;
   </head>
   <body class="bg-paper text-deep font-sans">
     <slot />
+    <script>
+      import '../scripts/feedback';
+      addEventListener('load', () => import('../scripts/scroll'));
+    </script>
   </body>
 </html>

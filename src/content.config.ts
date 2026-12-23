@@ -11,6 +11,12 @@ const projects = defineCollection({
     stack: z.array(z.string()),
     live: z.url().optional(),
     code: z.url().optional(),
+    scene: z.enum(['house', 'market', 'pulse', 'bowl']),
+    sceneAlt: z.string(),
+    // Buttons that do the same as the mouse. `call` is a method of the scene.
+    actions: z.array(z.object({ label: z.string(), call: z.string() })),
+    // Mohammed's own part in the project, in his words.
+    mine: z.string().optional(),
   }),
 });
 

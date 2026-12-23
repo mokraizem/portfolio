@@ -1,0 +1,57 @@
+---
+import { getEntry } from 'astro:content';
+import Links from './Links.astro';
+import ProjectScene from './ProjectScene.astro';
+
+const get = async (id: string) => (await getEntry('projects', id))!;
+const edusphere = await get('edusphere');
+const stallway = await get('stallway');
+const healthcare = await get('healthcareapp');
+const taybat = await get('taybat');
+const list = (items: string[]) => new Intl.ListFormat('en-GB').format(items);
+---
+
+<div id="work">
+  <article class="bg-plum text-paper grid items-center py-[clamp(72px,7vw,96px)] min-[900px]:grid-cols-[4fr_7fr]">
+    <div class="flex flex-col gap-5 pr-6 pl-gutter">
+      <h2 class="name text-[clamp(44px,5.7vw,74px)]">{edusphere.data.name}</h2>
+      <p class="text-[21px] leading-[1.45]">{edusphere.data.caption}</p>
+      <p>{list(edusphere.data.stack)}</p>
+      <Links project={edusphere} button="bg-peach text-deep" more />
+    </div>
+    <ProjectScene project={edusphere.data} class="h-[clamp(300px,52vw,660px)]" />
+  </article>
+
+  <article class="bg-pink pt-[clamp(72px,7vw,96px)]">
+    <div class="flex flex-wrap items-end justify-between gap-x-16 gap-y-5 px-gutter">
+      <h2 class="name text-[clamp(56px,11.4vw,146px)]">{stallway.data.name}</h2>
+      <div class="flex max-w-[420px] flex-col gap-4">
+        <p class="text-[21px] leading-[1.45]">{stallway.data.caption}</p>
+        <p>{list(stallway.data.stack)}</p>
+        <Links project={stallway} button="bg-deep text-paper" more />
+      </div>
+    </div>
+    <ProjectScene project={stallway.data} class="h-[clamp(400px,42vw,540px)]" />
+  </article>
+
+  <div class="grid min-[900px]:grid-cols-2">
+    <article class="bg-red text-paper">
+      <ProjectScene project={healthcare.data} class="h-[clamp(380px,41vw,520px)]" />
+      <div class="flex flex-col gap-4 px-gutter pb-22">
+        <h2 class="name text-[clamp(40px,4.8vw,62px)]">{healthcare.data.name}</h2>
+        <p class="text-[19px] leading-[1.45]">{healthcare.data.caption}</p>
+        <p>{list(healthcare.data.stack)}</p>
+        <Links project={healthcare} button="bg-paper text-deep" more />
+      </div>
+    </article>
+    <article class="bg-peach">
+      <ProjectScene project={taybat.data} class="h-[clamp(380px,41vw,520px)]" />
+      <div class="flex flex-col gap-4 px-gutter pb-22">
+        <h2 class="name text-[clamp(40px,4.8vw,62px)]">{taybat.data.name}</h2>
+        <p class="text-[19px] leading-[1.45]">{taybat.data.caption}</p>
+        <p>{list(taybat.data.stack)}</p>
+        <Links project={taybat} button="bg-deep text-paper" more />
+      </div>
+    </article>
+  </div>
+</div>

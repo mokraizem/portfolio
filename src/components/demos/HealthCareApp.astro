@@ -1,0 +1,55 @@
+---
+// One appointment, from booking to prescription. The names in quotes are the ones the app stores.
+const steps = [
+  { who: 'The patient', what: 'picks a doctor and a day. The booking is saved as “In Progress”.' },
+  { who: 'The staff', what: 'check it and set it to “Approved”.' },
+  { who: 'The visit', what: 'takes place. The booking becomes “Completed” and moves to the doctor’s history.' },
+  { who: 'The doctor', what: 'writes the medicines, the tests and the advice.' },
+  { who: 'The patient', what: 'downloads the prescription as a PDF.' },
+];
+---
+
+<div data-visit>
+  <div class="flex flex-wrap items-center justify-between gap-x-16 gap-y-5 pb-8">
+    <h2 class="title text-[clamp(30px,4vw,52px)]">Follow one appointment</h2>
+    <button class="button bg-paper text-deep" type="button">Next step</button>
+  </div>
+  <ol class="grid min-[900px]:grid-cols-5">
+    {
+      steps.map(({ who, what }, i) => (
+        <li aria-current={i === 0 ? 'step' : undefined}>
+          <strong class="block text-[21px] font-extrabold">{who}</strong>
+          {what}
+        </li>
+      ))
+    }
+  </ol>
+</div>
+
+<style>
+  li {
+    padding: 20px;
+    border-radius: 28px;
+    transition:
+      background-color 0.3s,
+      color 0.3s;
+  }
+  li[aria-current] {
+    background: var(--color-paper);
+    color: var(--color-deep);
+  }
+</style>
+
+<script>
+  import { pulse } from '../../scripts/work';
+
+  const visit = document.querySelector('[data-visit]')!;
+  const steps = visit.querySelectorAll('li');
+  let current = 0;
+  visit.querySelector('button')!.addEventListener('click', () => {
+    steps[current].removeAttribute('aria-current');
+    current = (current + 1) % steps.length;
+    steps[current].setAttribute('aria-current', 'step');
+    if (pulse) pulse(({ extraBeat }) => extraBeat()).catch(console.warn);
+  });
+</script>

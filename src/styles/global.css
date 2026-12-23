@@ -11,11 +11,52 @@
   --color-paper: #fff3f1;
   --color-deep: #2e0a1f;
   --font-sans: 'Alexandria Variable', system-ui, sans-serif;
+  --spacing-gutter: clamp(24px, 6.875vw, 88px);
 }
 
 @layer base {
+  html {
+    font-size: 17px;
+    line-height: 1.55;
+  }
   :focus-visible {
     outline: 2px solid currentColor;
     outline-offset: 2px;
+  }
+  button {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 11px 21px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  .link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+  .link:hover {
+    text-decoration-thickness: 3px;
+  }
+  .title {
+    font-weight: 800;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  .name {
+    font-weight: 800;
+    line-height: 0.98;
+    letter-spacing: -0.05em;
   }
 }
