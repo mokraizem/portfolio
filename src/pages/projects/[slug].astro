@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Links from '../../components/Links.astro';
 import Nav from '../../components/Nav.astro';
 import ProjectScene from '../../components/ProjectScene.astro';
+import ChristmasEve from '../../components/demos/ChristmasEve.astro';
 import EduSphere from '../../components/demos/EduSphere.astro';
 import HealthCareApp from '../../components/demos/HealthCareApp.astro';
 import ECommerceSystem from '../../components/demos/ECommerceSystem.astro';
@@ -23,6 +24,7 @@ const looks = {
   market: { field: 'bg-pink', button: 'bg-deep text-paper', Demo: ECommerceSystem },
   pulse: { field: 'bg-red text-paper', button: 'bg-paper text-deep', Demo: HealthCareApp },
   bowl: { field: 'bg-peach', button: 'bg-deep text-paper', Demo: Taybat },
+  window: { field: 'bg-paper', button: 'bg-red text-paper', Demo: ChristmasEve },
 };
 
 const { project, next } = Astro.props;

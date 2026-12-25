@@ -8,6 +8,7 @@ const edusphere = await get('edusphere');
 const ecommerce = await get('e-commerce-system');
 const healthcare = await get('healthcareapp');
 const taybat = await get('taybat');
+const christmas = await get('christmas-eve');
 const list = (items: string[]) => new Intl.ListFormat('en-GB').format(items);
 ---
 
@@ -54,4 +55,14 @@ const list = (items: string[]) => new Intl.ListFormat('en-GB').format(items);
       </div>
     </article>
   </div>
+
+  <article class="grid items-center py-[clamp(72px,7vw,96px)] min-[900px]:grid-cols-[7fr_4fr]">
+    <ProjectScene project={christmas.data} class="h-[clamp(340px,50vw,680px)]" />
+    <div class="flex flex-col gap-5 px-gutter pt-8 min-[900px]:pt-0 min-[900px]:pl-6">
+      <h2 class="name text-[clamp(44px,5.7vw,74px)]">{christmas.data.name}</h2>
+      <p class="text-[21px] leading-[1.45]">{christmas.data.caption}</p>
+      <p>{list(christmas.data.stack)}</p>
+      <Links project={christmas} button="bg-red text-paper" more />
+    </div>
+  </article>
 </div>

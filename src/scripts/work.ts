@@ -1,4 +1,4 @@
-// The four project scenes, on the home page and on their own pages.
+// The five project scenes, on the home page and on their own pages.
 import { mount } from './mount';
 
 const has = (name: string) => document.querySelector(`[data-scene="${name}"]`);
@@ -22,3 +22,20 @@ export const market =
 export const pulse = has('pulse') && mount('pulse', async () => (await import('../three/pulse')).createPulse());
 
 export const bowl = has('bowl') && mount('bowl', async () => (await import('../three/bowl')).createBowl());
+
+let tell: ((moment: number) => void) | undefined;
+/** Hears which of the eight moments of Christmas Eve the clock is going to. */
+export const onMoment = (listener: typeof tell) => void (tell = listener);
+
+export const evening =
+  has('window') &&
+  mount('window', async () => {
+    const { createWindow } = await import('../three/window');
+    const evening = await createWindow((moment) => tell?.(moment));
+    // Scrolling moves the clock on the real page as well. On its own page here, the slider does it.
+    if (document.getElementById('work')) {
+      const { onScroll } = await import('./scroll');
+      onScroll('window', 'top 60%', 'bottom 40%', (_, change) => evening.scroll(change));
+    }
+    return evening;
+  });

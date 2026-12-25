@@ -1,0 +1,72 @@
+---
+// The slider is the page's own clock. The window above shows the street at that hour.
+const moments = [
+  { time: '4:40 pm', what: 'It has been snowing since three. Wipe the frost off the glass and look out.' },
+  { time: '5:00 pm', what: 'The square is dark. Scroll, and the tree lights up from the bottom.' },
+  { time: '5:30 pm', what: 'The box is down from the attic. Hang the ornaments where you like.' },
+  { time: '7:00 pm', what: 'Cut the biscuits, ice them, and double-click one to take a bite.' },
+  { time: '8:30 pm', what: 'Five cards hang on a string. Double-click one to read it.' },
+  { time: '10:00 pm', what: 'Play the eight bells with the mouse, or with the keys 1 to 8.' },
+  { time: '11:55 pm', what: 'Everyone is asleep but one. Pull the red hand to midnight.' },
+  { time: '7:00 am', what: 'It snowed all night. Open the last present.' },
+];
+---
+
+<div class="grid items-center gap-x-16 gap-y-8 min-[900px]:grid-cols-[5fr_7fr]" data-evening>
+  <div class="flex flex-col gap-4">
+    <h2 class="title text-[clamp(30px,4vw,52px)]">Stay until the morning</h2>
+    <p class="max-w-[440px]">Drag the slider through the eight scenes, and watch the street outside go to bed.</p>
+  </div>
+  <div class="bg-plum text-paper rounded-[28px] p-[clamp(24px,4vw,48px)]">
+    <ol class="grid" aria-live="polite">
+      {
+        moments.map(({ time, what }, i) => (
+          <li class="col-start-1 row-start-1" data-moment={time} aria-hidden={i ? 'true' : 'false'}>
+            <strong class="name block pb-3 text-[clamp(48px,7vw,96px)]">{time}</strong>
+            <span class="block min-h-[3.1em] text-[19px]">{what}</span>
+          </li>
+        ))
+      }
+    </ol>
+    <input
+      class="mt-6 h-11 w-full"
+      type="range"
+      min="0"
+      max={moments.length - 1}
+      value="0"
+      aria-label="Time of the evening"
+      aria-valuetext={moments[0].time}
+    />
+  </div>
+</div>
+
+<style>
+  li[aria-hidden='true'] {
+    visibility: hidden;
+  }
+  input {
+    accent-color: var(--color-peach);
+    cursor: grab;
+  }
+</style>
+
+<script>
+  import { evening, onMoment } from '../../scripts/work';
+
+  const demo = document.querySelector('[data-evening]')!;
+  const slider = demo.querySelector('input')!;
+  const moments = demo.querySelectorAll<HTMLElement>('[data-moment]');
+  const show = (now: number) => {
+    moments.forEach((moment, i) => moment.setAttribute('aria-hidden', String(i !== now)));
+    slider.setAttribute('aria-valuetext', moments[now].dataset.moment!);
+  };
+  slider.addEventListener('input', () => {
+    show(slider.valueAsNumber);
+    if (evening) evening(({ set }) => set(slider.valueAsNumber)).catch(console.warn);
+  });
+  // The clock on the sill moves the slider too.
+  onMoment((now) => {
+    slider.value = String(now);
+    show(now);
+  });
+</script>

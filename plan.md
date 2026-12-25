@@ -20,7 +20,7 @@ Status: **planning**. The stack is chosen and the page layout is waiting for Moh
 |---|----------|--------|
 | 1 | What do you do, and what role or work should the site win you? | Web developer, backend first (CV). **Assumption:** a junior backend or full-stack role. |
 | 2 | Who is it mainly for: employers, freelance clients, or both? | **Assumption:** employers. The CV is written for a job. |
-| 3 | Which 3 to 5 projects should it show? (name, link, one line each) | EduSphere, E-Commerce System, HealthCareApp, Taybat (approved 2026-12-23). |
+| 3 | Which 3 to 5 projects should it show? (name, link, one line each) | EduSphere, E-Commerce System, HealthCareApp, Taybat (approved 2026-12-23), and Christmas Eve (added 2026-12-26). |
 | 4 | Which sites do you like the look of? (1 to 3 links) | |
 | 5 | Which languages: English only, or a second one? Is any of them right-to-left? | **Assumption:** English first. Arabic (right-to-left) can follow, so the typeface already has a matching Arabic version. |
 | 6 | Do you have a domain, a CV file and a photo you want used? | CV received; the improved version goes on the site. Domain, photo and LinkedIn still open. |
@@ -95,6 +95,7 @@ Chosen from Mohammed's public GitHub repositories, plus the E-Commerce System, w
 | 2 | E-Commerce System ([live](https://mokraizem-marketplace.vercel.app); private code, so no code link) | Marketplace of small shops with one basket and one payment | Next.js, Medusa (Mercur), PostgreSQL, Redis | A real card company; real shops and products |
 | 3 | HealthCareApp (private since 2026-12-23, so no code link) | Clinic appointments, prescriptions, lab tests and pharmacy orders | Laravel, MySQL, Tailwind CSS | A cleanup of the repository, a real README, screenshots |
 | 4 | Taybat | Restaurant page in English and Arabic | HTML, CSS, JavaScript | A live link, screenshots |
+| 5 | Christmas Eve ([live](https://mokraizem-christmas.vercel.app), [code](https://github.com/mokraizem/Christmas-page)) | One evening in eight scenes, moved on by scrolling | TypeScript, Three.js, GSAP, Anime.js, Motion | Nothing |
 
 - **Captions** were written on 2026-12-23 from each project's code, and are in `src/content/projects`. SmartEletech has no repository, so its text comes from the CV.
 - **To confirm by Mohammed:** what Mohammed did in EduSphere (mostly committed by Claude) and the E-Commerce System. Their pages describe the project, not who did what. The layout says "built with Claude as my coding assistant" for EduSphere, as the CV does.
@@ -122,6 +123,7 @@ Each page keeps the project's colour and 3D object from the home page, then has 
 | E-Commerce System | Walk on, and each stall the basket passes becomes an order under one payment. |
 | HealthCareApp | Follow one appointment through its five steps. Each step sends a beat through the cross. |
 | Taybat | Switch the page's own texts between English and Arabic, and the layout turns around. |
+| Christmas Eve | A slider moves the clock through the eight scenes, and the street outside the window changes with it. |
 
 "My part" is a `mine:` line in each file in `src/content/projects`. While it is empty, `dev up` and `dev start` show a note in its place, and the finished site shows nothing.
 
@@ -132,7 +134,7 @@ Each page keeps the project's colour and 3D object from the home page, then has 
 - **Idea:** the visitor presses a button and sees the work a backend does to answer it. Each section below has its own object.
 - **Tatreez patterns:** rows of triangles (al-hejab, the amulet) and nested diamonds. [Gaza Gifts](https://www.gazagifts.com/tatreez/regional-motifs-guide) lists the triangles among Gaza's motifs, in magenta, violet, green and yellow on indigo. It also says the amulet name is widely repeated but not documented, so the site should not state it as fact. The drawings are ours.
 - **Where the patterns go:** the market basket, the fruit bowl and the letter. The other objects are smooth, so the patterns stand out.
-- **Never use:** stars, trees, knitted texture, fringe, round red ornaments, or red with green. Together they looked like Christmas.
+- **Never use:** stars, trees, knitted texture, fringe, round red ornaments, or red with green. Together they looked like Christmas. The Christmas Eve project follows this too: its window uses only the site's colours, and shows snow, houses and a clock.
 - **Colour:** one palette, Pomegranate: red `#C21F3A`, peach `#FF9E7A`, plum `#571845`, pink `#FFD0DC`, paper `#FFF3F1`, deep `#2E0A1F`. No switcher. Each section is a full field of colour.
 - **Typeface:** Alexandria, a bold family with Latin and Arabic letters.
 - **Light and dark:** none. The site has one look.
@@ -145,6 +147,7 @@ Each page keeps the project's colour and 3D object from the home page, then has 
 | E-Commerce System | A street of market stalls and one basket | The view walks along the street and the basket fills | Drag to walk |
 | HealthCareApp | A medical cross made of blocks | A heartbeat travels through it | Point to press it in, click for a beat |
 | Taybat | An embroidered bowl of oranges, lemons, pears and bananas | Fruit falls and rolls | Click to toss it |
+| Christmas Eve | A frosted red window over a snowy street, with a mitten and a clock on the sill | Snow falls, windows light up and go dark, the moon rises, frost creeps back | Drag to wipe the glass, click the clock |
 | About | Browser, gate, cogs, database and queue on one thread | A bead runs along the thread and each part reacts | Drag any part, or use the arrow keys |
 | Skills | A hanging mobile. A heavier piece is a skill known better | Taking one piece off tips the rest | Drag a piece off, or press its name |
 | Experience | Spools of thread, as long as the years they cover | A spool spins and unwinds | Click a spool or its name |
@@ -261,6 +264,7 @@ Sizes are Brotli-compressed. The Three.js figure was measured on 2026-12-23 from
 | E-Commerce System | The view walks along the stalls | Walk back and Walk on | Drag to walk, basket swings |
 | HealthCareApp | None | One extra beat | Steady heartbeat, blocks press in under the pointer |
 | Taybat | None | The toss | Fruit rolls and settles |
+| Christmas Eve | The clock runs from 4:40 pm to 7:00 am | The mitten wipes the whole glass, the clock rings | The mitten follows the pointer and wipes, snow falls |
 | About | The bead moves along the thread as the visitor scrolls | None | Parts follow the drag, with the thread |
 | Skills | None | None | Arms balance by their real weight, pieces swing and fall |
 | Experience | The spools wind up to their length | The chosen spool spins | None |
@@ -281,6 +285,7 @@ Lenis covers the whole page on devices with a mouse. Motion covers every button 
 | E-Commerce System | Drag along the street | "Walk back" and "Walk on" |
 | HealthCareApp | Point to press blocks in, click for a beat | "Send an extra beat" |
 | Taybat | Click the bowl | "Toss the bowl" |
+| Christmas Eve | Drag over the glass, click the clock | "Wipe the glass" and "Move the clock on" |
 | About | Drag any part | Arrow keys on each part's name |
 | Skills | Drag a piece off, click it to spin it or hang it back | Its name in the list, and "Hang everything back" |
 | Experience | Click a spool | Its name in the list |
@@ -339,7 +344,7 @@ Measured on the layout on 2026-12-23, per scene:
 - Works from 360 px phones up to wide desktops.
 - Fully usable by keyboard, visible focus, text contrast at WCAG AA, reduced-motion setting respected.
 - Lighthouse 95 or higher in all four categories on mobile.
-- Title, description and share image on every page. No sitemap: the home page links to all four project pages.
+- Title, description and share image on every page. No sitemap: the home page links to all five project pages.
 - Images sized and compressed, with alt text.
 
 ## 5. Steps
@@ -397,3 +402,4 @@ Measured on the layout on 2026-12-23, per scene:
 | 2026-12-23 | The site is live on Vercel at https://mokraizem.vercel.app. |
 | 2026-12-23 | Skills section approved: a hanging mobile, with everything from the old site. Percentages are labelled as Mohammed's own estimate. |
 | 2026-12-26 | Mohammed replaced Stallway with the E-Commerce System (repository `E-Commerce-System`). The market scene, colours and controls stay; the name, text, live link, screenshot and share picture are new. |
+| 2026-12-26 | Mohammed added a fifth project, the Christmas page (repository `Christmas-page`), with its live link. It is called Christmas Eve, the page's own title. Its background is paper, which no other project uses. |
