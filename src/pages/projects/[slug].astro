@@ -6,7 +6,7 @@ import Nav from '../../components/Nav.astro';
 import ProjectScene from '../../components/ProjectScene.astro';
 import EduSphere from '../../components/demos/EduSphere.astro';
 import HealthCareApp from '../../components/demos/HealthCareApp.astro';
-import Stallway from '../../components/demos/Stallway.astro';
+import ECommerceSystem from '../../components/demos/ECommerceSystem.astro';
 import Taybat from '../../components/demos/Taybat.astro';
 
 export async function getStaticPaths() {
@@ -20,7 +20,7 @@ export async function getStaticPaths() {
 // Each project keeps the colour it has on the home page.
 const looks = {
   house: { field: 'bg-plum text-paper', button: 'bg-peach text-deep', Demo: EduSphere },
-  market: { field: 'bg-pink', button: 'bg-deep text-paper', Demo: Stallway },
+  market: { field: 'bg-pink', button: 'bg-deep text-paper', Demo: ECommerceSystem },
   pulse: { field: 'bg-red text-paper', button: 'bg-paper text-deep', Demo: HealthCareApp },
   bowl: { field: 'bg-peach', button: 'bg-deep text-paper', Demo: Taybat },
 };
@@ -37,7 +37,7 @@ const street = scene === 'market';
     <Nav home="/" />
     <div class:list={['grid items-center pt-10', !street && 'min-[900px]:grid-cols-[5fr_7fr]']}>
       <div class:list={['flex flex-col gap-5 px-gutter', !street && 'min-[900px]:pr-6']}>
-        <h1 class:list={['name', street ? 'text-[clamp(56px,11.4vw,146px)]' : 'text-[clamp(44px,6.2vw,84px)]']}>{name}</h1>
+        <h1 class:list={['name', street ? 'text-[clamp(min(13.5vw,56px),11.4vw,146px)]' : 'text-[clamp(44px,6.2vw,84px)]']}>{name}</h1>
         <p class="max-w-[640px] text-[21px] leading-[1.45]">{caption}</p>
         <p>{new Intl.ListFormat('en-GB').format(stack)}</p>
         <Links project={project} button={button} />

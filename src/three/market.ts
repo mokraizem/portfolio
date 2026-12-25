@@ -1,6 +1,6 @@
-// Stallway: a street of stalls, one basket, and one till at the end.
+// E-Commerce System: a street of stalls, one basket, and one till at the end.
 import * as THREE from 'three';
-import till from '../assets/screens/stallway.webp';
+import till from '../assets/screens/e-commerce-system.webp';
 import { bandMaterial } from './pattern';
 import { box, cylinder, damp, floor, frame, joined, litScene, material, mesh, picture, type Color, type Scene } from './stage';
 
