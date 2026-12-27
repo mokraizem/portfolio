@@ -12,7 +12,7 @@ const { project, class: className, eager } = Astro.props;
 ---
 
 <div class:list={['relative', className]} data-scene={project.scene}>
-  <Still name={project.scene} alt={project.sceneAlt} class="h-full" fill={project.scene === 'market'} eager={eager} />
+  <Still name={project.scene} alt={project.sceneAlt} class="h-full" fill={project.scene === 'market' || project.scene === 'van'} eager={eager} />
 </div>
 
 <script>

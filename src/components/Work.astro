@@ -6,6 +6,7 @@ import ProjectScene from './ProjectScene.astro';
 const get = async (id: string) => (await getEntry('projects', id))!;
 const edusphere = await get('edusphere');
 const ecommerce = await get('e-commerce-system');
+const logistics = await get('logistics-system');
 const healthcare = await get('healthcareapp');
 const taybat = await get('taybat');
 const christmas = await get('christmas-eve');
@@ -33,6 +34,18 @@ const list = (items: string[]) => new Intl.ListFormat('en-GB').format(items);
       </div>
     </div>
     <ProjectScene project={ecommerce.data} class="h-[clamp(400px,42vw,540px)]" />
+  </article>
+
+  <article class="bg-deep text-paper">
+    <ProjectScene project={logistics.data} class="h-[clamp(400px,48vw,680px)]" />
+    <div class="grid gap-x-16 gap-y-6 px-gutter pt-10 pb-[clamp(72px,7vw,96px)] min-[900px]:grid-cols-[7fr_5fr]">
+      <h2 class="name text-[clamp(48px,8.4vw,121px)]">{logistics.data.name}</h2>
+      <div class="flex flex-col gap-4 min-[900px]:pt-3">
+        <p class="text-[21px] leading-[1.45]">{logistics.data.caption}</p>
+        <p>{list(logistics.data.stack)}</p>
+        <Links project={logistics} button="bg-peach text-deep" more />
+      </div>
+    </div>
   </article>
 
   <div class="grid min-[900px]:grid-cols-2">

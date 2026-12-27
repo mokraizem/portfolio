@@ -8,6 +8,7 @@ import ChristmasEve from '../../components/demos/ChristmasEve.astro';
 import EduSphere from '../../components/demos/EduSphere.astro';
 import HealthCareApp from '../../components/demos/HealthCareApp.astro';
 import ECommerceSystem from '../../components/demos/ECommerceSystem.astro';
+import LogisticsSystem from '../../components/demos/LogisticsSystem.astro';
 import Taybat from '../../components/demos/Taybat.astro';
 
 export async function getStaticPaths() {
@@ -22,6 +23,7 @@ export async function getStaticPaths() {
 const looks = {
   house: { field: 'bg-plum text-paper', button: 'bg-peach text-deep', Demo: EduSphere },
   market: { field: 'bg-pink', button: 'bg-deep text-paper', Demo: ECommerceSystem },
+  van: { field: 'bg-deep text-paper', button: 'bg-peach text-deep', Demo: LogisticsSystem },
   pulse: { field: 'bg-red text-paper', button: 'bg-paper text-deep', Demo: HealthCareApp },
   bowl: { field: 'bg-peach', button: 'bg-deep text-paper', Demo: Taybat },
   window: { field: 'bg-paper', button: 'bg-red text-paper', Demo: ChristmasEve },
@@ -31,7 +33,8 @@ const { project, next } = Astro.props;
 const { name, caption, stack, scene, mine } = project.data;
 const { field, button, Demo } = looks[scene];
 const { Content } = await render(project);
-const street = scene === 'market';
+// These two scenes run on past both edges of the screen.
+const street = scene === 'market' || scene === 'van';
 ---
 
 <Base title={`${name}, a project by Mohammed Kraizem`} description={caption} share={project.id}>

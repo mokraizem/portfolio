@@ -1,0 +1,74 @@
+---
+// Every crate has a button, so any order of loading can be tried without dragging. The van above does the same.
+// In the order of the crates in the scene: the two of stop 3 are in the van from the start.
+const crates = [3, 3, 2, 1, 1, 2];
+const stops = [1, 2, 3].map((stop) => ({
+  stop,
+  crates: crates.flatMap((of, i) => (of === stop ? [i] : [])),
+}));
+---
+
+<div class="grid gap-x-16 gap-y-8 min-[900px]:grid-cols-[5fr_7fr]" data-loading>
+  <div class="flex flex-col gap-4">
+    <h2 class="title text-[clamp(30px,4vw,52px)]">Now load it in the wrong order</h2>
+    <p class="max-w-[440px]">
+      Put stop 1 in first and stop 3 last. Then drive the round, and watch what the driver has to lift out at the first door.
+    </p>
+  </div>
+  <ol class="bg-plum rounded-[28px] px-[clamp(24px,2.5vw,32px)] py-2">
+    {
+      stops.map(({ stop, crates }) => (
+        <li class="flex flex-wrap items-center gap-x-6 gap-y-3 py-5">
+          <strong class="name w-[0.7em] text-[56px]">{stop}</strong>
+          <p class="min-w-[180px] flex-1" data-verdict aria-live="polite">
+            {stop === 3 ? 'Comes straight out.' : 'Still on the dock.'}
+          </p>
+          <span class="flex gap-3">
+            {crates.map((crate, i) => (
+              <button
+                class="button bg-deep text-paper aria-pressed:bg-peach aria-pressed:text-deep"
+                type="button"
+                aria-pressed={stop === 3 ? 'true' : 'false'}
+                aria-label={`Crate ${i + 1} of stop ${stop}, in the van`}
+                data-crate={crate}
+              >
+                Crate {i + 1}
+              </button>
+            ))}
+          </span>
+        </li>
+      ))
+    }
+  </ol>
+</div>
+
+<style>
+  li + li {
+    border-top: 1px solid color-mix(in srgb, var(--color-paper) 25%, transparent);
+  }
+</style>
+
+<script>
+  import { onLoad, van } from '../../scripts/work';
+
+  const demo = document.querySelector('[data-loading]')!;
+  const verdicts = demo.querySelectorAll('[data-verdict]');
+  const buttons = [...demo.querySelectorAll<HTMLButtonElement>('[data-crate]')];
+  onLoad(({ aboard, blocked }) => {
+    buttons.forEach((button) => button.setAttribute('aria-pressed', String(aboard[Number(button.dataset.crate)])));
+    verdicts.forEach((verdict, i) => {
+      const own = buttons.slice(i * 2, i * 2 + 2).filter((button) => aboard[Number(button.dataset.crate)]);
+      const text = !own.length
+        ? 'Still on the dock.'
+        : blocked[i]
+          ? `${blocked[i]} ${blocked[i] === 1 ? 'crate of a later stop has' : 'crates of later stops have'} to come out first.`
+          : 'Comes straight out.';
+      if (verdict.textContent!.trim() !== text) verdict.textContent = text;
+    });
+  });
+  buttons.forEach((button) =>
+    button.addEventListener('click', () => {
+      if (van) van(({ toggle }) => toggle(Number(button.dataset.crate))).catch(console.warn);
+    }),
+  );
+</script>

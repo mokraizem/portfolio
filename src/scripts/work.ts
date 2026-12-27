@@ -1,4 +1,5 @@
-// The five project scenes, on the home page and on their own pages.
+// The six project scenes, on the home page and on their own pages.
+import type { Load } from '../three/van';
 import { mount } from './mount';
 
 const has = (name: string) => document.querySelector(`[data-scene="${name}"]`);
@@ -18,6 +19,13 @@ export const market =
     }
     return market;
   });
+
+let load: ((load: Load) => void) | undefined;
+/** Hears what is in the van, and what blocks each stop. */
+export const onLoad = (listener: typeof load) => void (load = listener);
+
+export const van =
+  has('van') && mount('van', async () => (await import('../three/van')).createVan((now) => load?.(now)));
 
 export const pulse = has('pulse') && mount('pulse', async () => (await import('../three/pulse')).createPulse());
 
