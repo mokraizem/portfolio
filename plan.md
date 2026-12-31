@@ -415,3 +415,4 @@ Measured on the layout on 2026-12-23, per scene:
 | 2026-12-26 | Mohammed added a fifth project, the Christmas page (repository `Christmas-page`), with its live link. It is called Christmas Eve, the page's own title. Its background is paper, which no other project uses. |
 | 2026-12-27 | Mohammed added a sixth project, the Logistics System (repository `Logistics-Delivery-Management-System`, private). It stands third, on the deep colour, so no two neighbours share a background. |
 | 2026-12-29 | Mohammed added a seventh project, Live Auction (repository `live-auction`, public). It stands third, on red, between pink and the deep colour. |
+| 2026-12-31 | Skill levels raised for what the apps in Work use, at Mohammed's request: RESTful APIs 88%, SQL 84%, JavaScript 80%, Node.js 78%, React / Next.js 78%. TypeScript added at 75%. Java, Laravel, PHP, Git, Python, C# and Vue stay as they were. |
