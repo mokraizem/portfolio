@@ -15,7 +15,10 @@ import Still from './Still.astro';
       <p class="max-w-[440px] text-lg">
         I’m Mohammed Kraizem, a backend and full-stack web developer in Gaza, Palestine.
       </p>
-      <button class="button bg-deep text-paper pointer-events-auto" type="button" data-action="press">Press the button</button>
+      <div class="pointer-events-auto flex flex-wrap gap-x-6">
+        <button class="button bg-deep text-paper" type="button" data-action="press">Press the button</button>
+        <a class="link" href="/Mohammed_Kraizem_CV.pdf" download>Download CV</a>
+      </div>
       <p class="sr-only" aria-live="polite" data-answer></p>
     </div>
     <div class="relative h-[clamp(510px,62vw,800px)]" data-scene="machine">

@@ -23,7 +23,7 @@ Status: **planning**. The stack is chosen and the page layout is waiting for Moh
 | 3 | Which 3 to 5 projects should it show? (name, link, one line each) | EduSphere, E-Commerce System, HealthCareApp, Taybat (approved 2026-12-23), Christmas Eve (added 2026-12-26) Logistics System (added 2026-12-27) and Live Auction (added 2026-12-29). |
 | 4 | Which sites do you like the look of? (1 to 3 links) | |
 | 5 | Which languages: English only, or a second one? Is any of them right-to-left? | **Assumption:** English first. Arabic (right-to-left) can follow, so the typeface already has a matching Arabic version. |
-| 6 | Do you have a domain, a CV file and a photo you want used? | CV received; the improved version goes on the site. Domain, photo and LinkedIn still open. |
+| 6 | Do you have a domain, a CV file and a photo you want used? | CV received; the improved version is on the site as a download (`public/Mohammed_Kraizem_CV.pdf`). Domain, photo and LinkedIn still open. |
 | 7 | Does "Docker only" also cover the live site? | No. Mohammed asked for Vercel (2026-12-23). Vercel builds the live site; Docker is for everything on the PC. |
 
 ## 3. Tech stack
@@ -416,3 +416,4 @@ Measured on the layout on 2026-12-23, per scene:
 | 2026-12-27 | Mohammed added a sixth project, the Logistics System (repository `Logistics-Delivery-Management-System`, private). It stands third, on the deep colour, so no two neighbours share a background. |
 | 2026-12-29 | Mohammed added a seventh project, Live Auction (repository `live-auction`, public). It stands third, on red, between pink and the deep colour. |
 | 2026-12-31 | Skill levels raised for what the apps in Work use, at Mohammed's request: RESTful APIs 88%, SQL 84%, JavaScript 80%, Node.js 78%, React / Next.js 78%. TypeScript added at 75%. Java, Laravel, PHP, Git, Python, C# and Vue stay as they were. |
+| 2026-12-31 | Visitors can download the CV, at Mohammed's request: a "Download CV" link beside the intro button and one in Contact. To update it, replace `public/Mohammed_Kraizem_CV.pdf` and keep the name. The PDF shows the confirmed phone number. |
