@@ -1,5 +1,5 @@
 ---
-order: 5
+order: 6
 name: Taybat
 caption: A one-page restaurant site in English and Arabic. Change the language and the whole layout turns right to left.
 stack: [HTML, CSS, JavaScript]

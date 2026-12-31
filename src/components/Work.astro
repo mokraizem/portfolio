@@ -6,6 +6,7 @@ import ProjectScene from './ProjectScene.astro';
 const get = async (id: string) => (await getEntry('projects', id))!;
 const edusphere = await get('edusphere');
 const ecommerce = await get('e-commerce-system');
+const auction = await get('live-auction');
 const logistics = await get('logistics-system');
 const healthcare = await get('healthcareapp');
 const taybat = await get('taybat');
@@ -34,6 +35,19 @@ const list = (items: string[]) => new Intl.ListFormat('en-GB').format(items);
       </div>
     </div>
     <ProjectScene project={ecommerce.data} class="h-[clamp(400px,42vw,540px)]" />
+  </article>
+
+  <article class="bg-red text-paper pt-[clamp(72px,7vw,96px)]">
+    <h2 class="name px-gutter text-[clamp(48px,13.6vw,224px)] min-[600px]:whitespace-nowrap">{auction.data.name}</h2>
+    {/* The saleroom stands in front of the letters. */}
+    <ProjectScene project={auction.data} class="h-[clamp(400px,46vw,700px)] min-[900px]:-mt-[min(15.5vw,236px)]" />
+    <div class="grid gap-x-16 gap-y-5 px-gutter pt-8 pb-[clamp(72px,7vw,96px)] min-[900px]:grid-cols-[6fr_5fr]">
+      <p class="max-w-[600px] text-[21px] leading-[1.45]">{auction.data.caption}</p>
+      <div class="flex flex-col gap-4">
+        <p>{list(auction.data.stack)}</p>
+        <Links project={auction} button="bg-peach text-deep" more />
+      </div>
+    </div>
   </article>
 
   <article class="bg-deep text-paper">

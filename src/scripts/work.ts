@@ -1,4 +1,4 @@
-// The six project scenes, on the home page and on their own pages.
+// The seven project scenes, on the home page and on their own pages.
 import type { Load } from '../three/van';
 import { mount } from './mount';
 
@@ -19,6 +19,9 @@ export const market =
     }
     return market;
   });
+
+export const saleroom =
+  has('saleroom') && mount('saleroom', async () => (await import('../three/saleroom')).createSaleroom());
 
 let load: ((load: Load) => void) | undefined;
 /** Hears what is in the van, and what blocks each stop. */

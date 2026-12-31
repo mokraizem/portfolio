@@ -1,0 +1,82 @@
+---
+// Two bids of the same amount on one lot. The rules are those of the real server: one at a time, in the order they arrive.
+const bids = [
+  { who: 'you', name: 'You', at: 300 },
+  { who: 'them', name: 'Paddle 88', at: 300 },
+];
+---
+
+<div class="grid gap-x-16 gap-y-8 min-[900px]:grid-cols-[5fr_7fr]" data-instant>
+  <div class="flex flex-col gap-4">
+    <h2 class="title text-[clamp(30px,4vw,52px)]">Two bids, the same millisecond</h2>
+    <p class="max-w-[440px]">
+      The price is $980 and the lot closes at 600 ms. You and paddle 88 both offer $1,000. Drag each bid to the moment it reaches the server.
+    </p>
+  </div>
+  <div class="bg-deep rounded-[28px] px-[clamp(24px,2.5vw,32px)] py-2">
+    {
+      bids.map(({ who, name, at }) => (
+        <div class="bid py-5">
+          <label class="flex items-baseline justify-between gap-4 font-extrabold" for={`bid-${who}`}>
+            <span class="text-[21px]">{name}</span>
+            <output class="tabular-nums" for={`bid-${who}`}>{at} ms</output>
+          </label>
+          <input class="block h-11 w-full" id={`bid-${who}`} type="range" min="0" max="1000" step="10" value={at} />
+          <p class="min-h-[4.65em] min-[600px]:min-h-[3.1em]" data-verdict />
+        </div>
+      ))
+    }
+    <p class="sr-only" role="status" data-outcome></p>
+  </div>
+</div>
+
+<style>
+  .bid + .bid {
+    border-top: 1px solid color-mix(in srgb, var(--color-paper) 25%, transparent);
+  }
+  input {
+    accent-color: var(--color-peach);
+    cursor: grab;
+  }
+  input:active {
+    cursor: grabbing;
+  }
+</style>
+
+<script>
+  import { saleroom } from '../../scripts/work';
+
+  const CLOSE = 600;
+  const demo = document.querySelector('[data-instant]')!;
+  const inputs = [...demo.querySelectorAll('input')];
+  const outputs = demo.querySelectorAll('output');
+  const verdicts = demo.querySelectorAll('[data-verdict]');
+  const names = ['You', 'Paddle 88'];
+
+  /** Which of the two is taken first. In a tie it is yours here; on the server, whichever gets the lock. */
+  function judge() {
+    const at = inputs.map((input) => input.valueAsNumber);
+    const first = at[1] < at[0] ? 1 : 0;
+    const second = 1 - first;
+    const tied = at[0] === at[1];
+    const counts = at[first] < CLOSE;
+    outputs.forEach((output, i) => (output.value = `${at[i]} ms`));
+    verdicts[first].textContent = counts
+      ? 'Accepted. The lot is locked, the bid is saved, and the close moves to 15 seconds after it.'
+      : 'Refused. The lot had already closed.';
+    verdicts[second].textContent = !counts
+      ? 'Refused. The lot had already closed.'
+      : `Refused. ${tied ? 'It had to wait for the lock, and' : 'By now'} the price is $1,000, so the next bid is $1,020.`;
+    return counts ? first : undefined;
+  }
+
+  judge();
+  inputs.forEach((input) => {
+    input.addEventListener('input', judge);
+    input.addEventListener('change', () => {
+      const winner = judge();
+      demo.querySelector('[data-outcome]')!.textContent = winner === undefined ? 'Both bids came too late.' : `${names[winner]}: accepted.`;
+      if (winner !== undefined && saleroom) saleroom(({ raise }) => raise(winner === 0)).catch(console.warn);
+    });
+  });
+</script>
